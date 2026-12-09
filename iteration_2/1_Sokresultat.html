@@ -37,16 +37,20 @@
   <div id="resume" data-dyn class="hidden"></div>
 
   <section class="flex flex-col gap-3" aria-label="Sök och filtrera">
+    <div class="relative">
     <div class="flex items-center gap-3 bg-white border-[1.5px] border-sage rounded px-4 py-2.5 focus-within:border-brand focus-within:ring-[3px] focus-within:ring-brand/15">
       <span class="material-symbols-outlined text-brand text-[22px]" aria-hidden="true">search</span>
       <div class="flex-1 min-w-0">
         <label for="search" class="block text-label-sm text-muted">Område, gata eller förening</label>
-        <input id="search" type="search" value="Teststad" autocomplete="off" aria-describedby="search-note" class="w-full bg-transparent text-h3 text-ink outline-none p-0 [&::-webkit-search-cancel-button]:hidden"/>
+        <input id="search" type="search" value="Teststad" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list" aria-describedby="search-note" class="w-full bg-transparent text-h3 text-ink outline-none p-0 [&::-webkit-search-cancel-button]:hidden"/>
       </div>
       <button id="search-clear" type="button" aria-label="Rensa sökningen" class="w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-muted hover:bg-badge">
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
       </button>
     </div>
+    <ul id="search-list" data-dyn role="listbox" aria-label="Förslag" class="hidden absolute left-0 right-0 top-full mt-1 z-30 bg-white border border-line rounded-lg shadow-[0_8px_24px_rgba(30,36,33,0.12)] py-1 max-h-[22rem] overflow-y-auto"></ul>
+    </div>
+    <p id="search-status" data-dyn role="status" class="sr-only"></p>
     <p id="search-note" class="text-label-sm text-muted">Sök bland bostadsrätter till salu i Teststad.</p>
 
     <div class="flex flex-wrap gap-2" role="group" aria-label="Filter">
@@ -62,8 +66,8 @@
       <button id="price-toggle" type="button" aria-expanded="false" aria-controls="price-menu" class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-badge text-ink">
         <span class="material-symbols-outlined text-[18px] text-muted" aria-hidden="true">payments</span><span id="price-label" data-dyn>Alla priser</span><span data-chevron class="material-symbols-outlined text-[18px] text-muted" aria-hidden="true">expand_more</span>
       </button>
-      <button type="button" data-not-in-prototype="Fler filter kommer snart." class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-badge text-ink">
-        <span class="material-symbols-outlined text-[18px] text-muted" aria-hidden="true">tune</span>Fler filter
+      <button id="more-toggle" type="button" aria-haspopup="dialog" aria-controls="more-filters" class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-badge text-ink">
+        <span class="material-symbols-outlined text-[18px] text-muted" aria-hidden="true">tune</span>Fler filter<span id="more-count" data-dyn></span>
       </button>
     </div>
 
@@ -74,6 +78,8 @@
       <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="price" value="2500000" class="w-5 h-5 accent-brand"/><span class="text-body">Högst 2 500 000 kr</span></label>
       <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="price" value="4000000" class="w-5 h-5 accent-brand"/><span class="text-body">Högst 4 000 000 kr</span></label>
     </fieldset>
+
+    <div id="more-summary" data-dyn class="hidden"></div>
 
     <p id="stable-note" class="hidden text-body-sm text-ink bg-white border border-line rounded p-3">
       <span class="font-semibold">Stabila BRF</span> visar föreningar med lån per m² under 6 000 kr i den senaste årsredovisningen. Ett enda nyckeltal visar inte hela bilden. Filtret är ingen bedömning av föreningen.
@@ -95,6 +101,53 @@
       <p class="text-body-sm text-muted">Du köper rätten att bo i lägenheten och blir medlem i en bostadsrättsförening. Föreningens lån, underhåll och ekonomi kan påverka din månadsavgift.</p>
     </div>
   </section>
+
+  <!-- Fler filter: ett ark som öppnas från knappen. Ändringarna gäller först när man trycker på "Visa …". -->
+  <dialog id="more-filters" aria-labelledby="more-heading" class="w-full max-w-[430px] max-h-[88vh] mt-auto mb-0 mx-auto p-0 rounded-t-2xl bg-white text-ink backdrop:bg-ink/40">
+    <form id="more-form" method="dialog" class="flex flex-col max-h-[88vh]">
+      <div class="flex items-center gap-3 px-5 py-3 border-b border-line shrink-0">
+        <h2 id="more-heading" class="flex-1 text-h3 text-ink">Fler filter</h2>
+        <button id="more-close" type="button" aria-label="Stäng utan att ändra filtren" class="w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-ink hover:bg-badge">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto px-5 py-4 flex flex-col gap-5">
+      <fieldset class="flex flex-col gap-0.5">
+        <legend class="text-label-lg text-ink mb-1">Månadsavgift</legend>
+        <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="maxFee" value="" checked class="w-5 h-5 accent-brand"/><span class="text-body">Alla avgifter</span></label>
+        <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="maxFee" value="3000" class="w-5 h-5 accent-brand"/><span class="text-body">Högst 3 000 kr/mån</span></label>
+        <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="maxFee" value="4000" class="w-5 h-5 accent-brand"/><span class="text-body">Högst 4 000 kr/mån</span></label>
+      </fieldset>
+      <fieldset class="flex flex-col gap-0.5">
+        <legend class="text-label-lg text-ink mb-1">Boarea</legend>
+        <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="minSize" value="" checked class="w-5 h-5 accent-brand"/><span class="text-body">Alla storlekar</span></label>
+        <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="minSize" value="40" class="w-5 h-5 accent-brand"/><span class="text-body">Minst 40 m²</span></label>
+        <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="minSize" value="60" class="w-5 h-5 accent-brand"/><span class="text-body">Minst 60 m²</span></label>
+      </fieldset>
+      <fieldset class="flex flex-col gap-0.5">
+        <legend class="text-label-lg text-ink mb-1">Byggår</legend>
+        <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="builtFrom" value="" checked class="w-5 h-5 accent-brand"/><span class="text-body">Alla byggår</span></label>
+        <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="builtFrom" value="1980" class="w-5 h-5 accent-brand"/><span class="text-body">Byggt 1980 eller senare</span></label>
+        <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="builtFrom" value="2000" class="w-5 h-5 accent-brand"/><span class="text-body">Byggt 2000 eller senare</span></label>
+      </fieldset>
+      <fieldset class="flex flex-col gap-0.5">
+        <legend class="text-label-lg text-ink mb-1">Uppvärmning</legend>
+        <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="heating" value="" checked class="w-5 h-5 accent-brand"/><span class="text-body">Alla sorters uppvärmning</span></label>
+        <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="heating" value="fjarrvarme" class="w-5 h-5 accent-brand"/><span class="text-body">Fjärrvärme</span></label>
+        <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="heating" value="bergvarme" class="w-5 h-5 accent-brand"/><span class="text-body">Bergvärme</span></label>
+      </fieldset>
+      <fieldset class="flex flex-col gap-0.5">
+        <legend class="text-label-lg text-ink mb-1">Huset och tomten</legend>
+        <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="checkbox" name="lift" class="w-5 h-5 accent-brand"/><span class="text-body">Hiss finns</span></label>
+        <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="checkbox" name="frikopt" class="w-5 h-5 accent-brand"/><span class="text-body">Friköpt tomt (inte tomträtt)</span></label>
+      </fieldset>
+      </div>
+      <div class="flex items-center gap-3 px-5 py-3 border-t border-line shrink-0">
+        <button id="more-reset" type="button" class="min-h-[48px] px-2 text-label-lg text-brand underline underline-offset-4">Rensa</button>
+        <button id="more-apply" data-dyn type="submit" class="flex-1 min-h-[48px] px-3 rounded bg-brand hover:bg-brand-dark text-white text-label-lg">Visa bostäder</button>
+      </div>
+    </form>
+  </dialog>
 </main>
 
 <nav aria-label="Huvudmeny" class="sticky bottom-0 z-40 bg-sand/95 backdrop-blur-md border-t border-line">
