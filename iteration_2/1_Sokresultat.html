@@ -54,7 +54,7 @@
     <p id="search-note" class="text-label-sm text-muted">Sök bland bostadsrätter till salu i Teststad.</p>
 
     <div class="flex flex-wrap gap-2" role="group" aria-label="Filter">
-      <button type="button" data-fixed-chip aria-pressed="true" class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-brand text-white">
+      <button type="button" data-filter="coop" aria-pressed="true" aria-describedby="coop-note" class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-brand text-white">
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apartment</span>Bostadsrätter
       </button>
       <button type="button" data-filter="rooms2" aria-pressed="true" class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-brand text-white">
@@ -80,6 +80,10 @@
     </fieldset>
 
     <div id="more-summary" data-dyn class="hidden"></div>
+
+    <p id="coop-note" class="hidden text-body-sm text-ink bg-white border border-line rounded p-3">
+      Alla bostäder i Bostadskompassen är bostadsrätter, eftersom appen förklarar föreningens ekonomi. Därför visas samma bostäder när filtret är av.
+    </p>
 
     <p id="stable-note" class="hidden text-body-sm text-ink bg-white border border-line rounded p-3">
       <span class="font-semibold">Stabila BRF</span> visar föreningar med lån per m² under 6 000 kr i den senaste årsredovisningen. Ett enda nyckeltal visar inte hela bilden. Filtret är ingen bedömning av föreningen.

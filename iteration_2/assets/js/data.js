@@ -9,6 +9,7 @@
   const PROPERTIES = [
     {
       id: 'exempelvagen-12',
+      tenure: 'bostadsratt',
       street: 'Exempelvägen 12',
       city: 'Teststad',
       district: { sv: 'Teststad centralt', en: 'Central Teststad' },
@@ -25,6 +26,7 @@
     },
     {
       id: 'pahittegatan-3',
+      tenure: 'bostadsratt',
       street: 'Påhittegatan 3',
       city: 'Teststad',
       district: { sv: 'Teststad norra', en: 'North Teststad' },
@@ -37,6 +39,7 @@
     },
     {
       id: 'modellgrand-7',
+      tenure: 'bostadsratt',
       street: 'Modellgränd 7',
       city: 'Teststad',
       district: { sv: 'Teststad södra', en: 'South Teststad' },

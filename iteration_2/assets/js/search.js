@@ -8,7 +8,7 @@
 
   // "Fler filter" (dialogen): månadsavgift, boarea, byggår, uppvärmning, hiss och friköpt tomt.
   const MORE_DEFAULTS = { maxFee: '', minSize: '', builtFrom: '', heating: '', lift: false, frikopt: false };
-  const defaults = { q: 'Teststad', rooms2: true, stable: false, maxPrice: '', ...MORE_DEFAULTS };
+  const defaults = { q: 'Teststad', coop: true, rooms2: true, stable: false, maxPrice: '', ...MORE_DEFAULTS };
   let state = { ...defaults };
   try { state = { ...defaults, ...JSON.parse(sessionStorage.getItem(KEY) || '{}') }; } catch { /* standard */ }
   const persist = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ingen lagring */ } };
@@ -17,6 +17,7 @@
   const results = document.getElementById('results');
   const heading = document.getElementById('result-heading');
   const stableNote = document.getElementById('stable-note');
+  const coopNote = document.getElementById('coop-note');
   const priceToggle = document.getElementById('price-toggle');
   const priceMenu = document.getElementById('price-menu');
   const priceLabel = document.getElementById('price-label');
@@ -30,6 +31,7 @@
   }
   function matches(p, s = state) {
     if (!matchesQuery(p, s.q)) return false;
+    if (s.coop && p.tenure !== 'bostadsratt') return false;
     if (s.rooms2 && p.rooms < 2) return false;
     if (s.stable && p.debtPerSqm >= bkData.STABLE_MAX_DEBT) return false;
     if (s.maxPrice && p.price > Number(s.maxPrice)) return false;
@@ -125,6 +127,7 @@
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">filter_alt_off</span>${L('Visa alla bostäder', 'Show all homes')}</button>
       </div>`;
     stableNote.classList.toggle('hidden', !state.stable);
+    coopNote.classList.toggle('hidden', state.coop);
     document.querySelectorAll('[data-filter]').forEach(b => chipLook(b, !!state[b.dataset.filter]));
     const price = state.maxPrice;
     priceLabel.textContent = price ? L(`Högst ${fmt.kr(+price)}`, `Up to ${fmt.kr(+price)}`) : L('Alla priser', 'All prices');
@@ -340,8 +343,6 @@
     state[btn.dataset.filter] = !state[btn.dataset.filter];
     render();
   }));
-  document.querySelector('[data-fixed-chip]').addEventListener('click', () =>
-    showToast(L('Bostadskompassen visar bara bostadsrätter, så det här filtret är alltid på.', 'Bostadskompassen only shows co-op flats, so this filter is always on.')));
 
   // Pris: en liten meny med radioknappar
   function setPriceMenu(open, { focus = false } = {}) {

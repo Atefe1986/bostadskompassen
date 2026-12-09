@@ -240,6 +240,7 @@
     'Det här är inte BankID': 'This is not BankID',
     'Testinloggning – ingen riktig BankID-identifiering görs.': 'Test sign-in – no real BankID identification is made.',
     'Logga in med e-post i stället': 'Sign in with email instead',
+    'Alla bostäder i Bostadskompassen är bostadsrätter, eftersom appen förklarar föreningens ekonomi. Därför visas samma bostäder när filtret är av.': 'All homes in Bostadskompassen are co-op flats, because the app explains the association’s finances. That is why the same homes show when the filter is off.',
     'Sök bland bostadsrätter till salu i Teststad.': 'Search among co-op flats for sale in Teststad.',
     'Filter': 'Filters',
     'Stabila BRF': 'Stable associations',
