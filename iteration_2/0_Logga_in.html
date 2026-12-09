@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Bostadskompassen – Logga in</title>
+<link rel="stylesheet" href="assets/css/app.css"/>
+</head>
+<body class="bg-badge text-ink" data-page="login">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded">Hoppa till innehållet</a>
+<div class="max-w-[430px] mx-auto min-h-screen bg-sand flex flex-col">
+
+<header class="sticky top-0 z-40 bg-sand/90 backdrop-blur-md border-b border-line">
+  <div class="min-h-16 py-2 px-5 flex items-center gap-3">
+    <a id="back" href="0_Start.html" aria-label="Tillbaka till startsidan" class="-ml-2 w-11 h-11 rounded-full flex items-center justify-center text-ink hover:bg-badge shrink-0">
+      <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+    </a>
+    <div class="flex flex-col min-w-0 flex-1">
+      <span class="text-label-sm font-semibold text-brand tracking-wide">Bostadskompassen</span>
+      <span class="text-h3 text-ink truncate">Logga in</span>
+    </div>
+    <div class="flex items-center bg-badge rounded-full p-1 shrink-0" role="group" aria-label="Välj språk" data-lang-group="app">
+      <button type="button" data-lang="sv" aria-pressed="true" class="h-10 px-3.5 rounded-full text-label bg-brand text-white">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false" class="h-10 px-3.5 rounded-full text-label text-muted">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="flex-1 px-5 pt-5 pb-8 flex flex-col gap-5">
+
+  <!-- E-post (demo) -->
+  <section id="email" class="hidden flex flex-col gap-4" aria-labelledby="email-heading">
+    <h1 id="email-heading" class="text-h1 text-brand-dark tracking-tight">Logga in med e-post</h1>
+
+    <form id="email-form" novalidate class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3">
+      <div class="flex flex-col gap-1">
+        <label for="email-input" class="text-label-lg text-ink">E-postadress</label>
+        <input id="email-input" type="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-help email-error" class="w-full min-h-[48px] bg-white border-[1.5px] border-sage rounded px-3 text-body-lg text-ink outline-none focus:border-brand focus:ring-[3px] focus:ring-brand/15 aria-[invalid=true]:border-birch-ink"/>
+        <p id="email-help" class="text-body-sm text-muted">Adressen används bara för att hålla isär profiler i den här webbläsaren.</p>
+        <p id="email-error" data-dyn class="hidden inline-flex items-center gap-1.5 text-body-sm text-birch-ink" role="alert"></p>
+      </div>
+      <button type="submit" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded bg-brand hover:bg-brand-dark text-white text-label-lg transition-colors">Få en kod</button>
+      <p class="text-body-sm text-muted">Testinloggning – inget mejl skickas. Koden visas på nästa steg.</p>
+    </form>
+
+    <form id="code-form" novalidate class="hidden bg-white border border-line rounded-lg p-4 flex flex-col gap-3">
+      <div class="flex items-start gap-2.5 bg-birch-soft rounded p-3">
+        <span class="material-symbols-outlined text-[20px] text-birch-ink shrink-0" aria-hidden="true">info</span>
+        <div class="flex flex-col gap-1">
+          <p id="code-sent" data-dyn class="text-body-sm text-ink"></p>
+          <p class="text-body-sm text-ink">Din kod: <span id="demo-code" class="font-bold tracking-widest tabular-nums"></span></p>
+        </div>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="code-input" class="text-label-lg text-ink">Kod</label>
+        <input id="code-input" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required aria-describedby="code-error" class="w-full min-h-[48px] bg-white border-[1.5px] border-sage rounded px-3 text-body-lg tracking-widest text-ink outline-none focus:border-brand focus:ring-[3px] focus:ring-brand/15 aria-[invalid=true]:border-birch-ink"/>
+        <p id="code-error" data-dyn class="hidden inline-flex items-center gap-1.5 text-body-sm text-birch-ink" role="alert"></p>
+      </div>
+      <button type="submit" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded bg-brand hover:bg-brand-dark text-white text-label-lg transition-colors">Logga in</button>
+      <button id="change-email" type="button" class="self-start inline-flex items-center gap-1 min-h-[44px] text-label-lg text-brand underline underline-offset-4">Ändra e-postadress</button>
+    </form>
+
+    <a data-switch="bankid" href="0_Logga_in.html?m=bankid" class="self-start inline-flex items-center gap-1 min-h-[44px] text-label-lg text-brand underline underline-offset-4">Logga in med BankID i stället</a>
+  </section>
+
+  <!-- BankID (demo) -->
+  <section id="bankid" class="hidden flex flex-col gap-4" aria-labelledby="bankid-heading">
+    <h1 id="bankid-heading" class="text-h1 text-brand-dark tracking-tight">Logga in med BankID</h1>
+    <p class="text-body-sm text-muted">Testinloggning – ingen riktig BankID-identifiering görs.</p>
+
+    <form id="bankid-form" class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3">
+      <button id="bankid-start" type="submit" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded bg-brand hover:bg-brand-dark text-white text-label-lg transition-colors">Logga in</button>
+      <div id="bankid-wait" data-dyn class="hidden flex-col gap-3" role="status" aria-live="polite"></div>
+    </form>
+
+    <a data-switch="email" href="0_Logga_in.html?m=email" class="self-start inline-flex items-center gap-1 min-h-[44px] text-label-lg text-brand underline underline-offset-4">Logga in med e-post i stället</a>
+  </section>
+</main>
+</div>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/login.js"></script>
+</body>
+</html>

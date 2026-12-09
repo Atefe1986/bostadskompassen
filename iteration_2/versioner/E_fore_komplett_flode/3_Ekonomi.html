@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Bostadskompassen – Föreningens ekonomi</title>
+<link rel="stylesheet" href="assets/css/app.css"/>
+</head>
+<body class="bg-badge text-ink" data-term-screen="overview">
+<div class="max-w-[430px] mx-auto min-h-screen bg-sand flex flex-col">
+
+<header class="sticky top-0 z-40 bg-sand/90 backdrop-blur-md border-b border-line">
+  <div class="h-16 px-5 flex items-center gap-3">
+    <a href="2_Bostaden.html" aria-label="Tillbaka till Exempelvägen 12" class="-ml-2 w-11 h-11 rounded-full flex items-center justify-center text-ink hover:bg-badge shrink-0">
+      <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+    </a>
+    <div class="flex flex-col min-w-0 flex-1">
+      <span class="text-label-sm font-semibold text-brand tracking-wide">Bostadskompassen</span>
+      <span class="text-h3 text-ink truncate">Föreningens ekonomi</span>
+    </div>
+    <div class="flex items-center bg-badge rounded-full p-1 shrink-0" role="group" aria-label="Välj språk" data-lang-group="app">
+      <button type="button" data-lang="sv" aria-pressed="true" class="h-10 px-3.5 rounded-full text-label bg-brand text-white">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false" class="h-10 px-3.5 rounded-full text-label text-muted">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 px-5 pt-4 pb-8 flex flex-col gap-6">
+
+  <ol class="grid grid-cols-3 gap-2" aria-label="Steg inför visningen">
+    <li class="flex flex-col gap-1.5" aria-current="step"><span class="h-1.5 rounded-full bg-brand"></span><span class="text-label-sm font-semibold text-brand">1 · Översikt</span></li>
+    <li class="flex flex-col gap-1.5"><span class="h-1.5 rounded-full bg-sage-soft"></span><span class="text-label-sm text-muted">2 · Förklaring</span></li>
+    <li class="flex flex-col gap-1.5"><span class="h-1.5 rounded-full bg-sage-soft"></span><span class="text-label-sm text-muted">3 · Fråga</span></li>
+  </ol>
+
+  <section class="flex flex-col gap-2">
+    <p class="self-start inline-flex items-center gap-1.5 text-label-sm text-muted bg-white border border-line px-2.5 py-1 rounded-full">
+      <span class="material-symbols-outlined text-[15px] text-brand">apartment</span>Exempelvägen 12 · BRF Exempelgläntan
+    </p>
+    <h1 class="text-h1 text-brand-dark tracking-tight">BRF Exempelgläntans ekonomi</h1>
+    <p data-ask-ai class="text-body text-muted">Några uppgifter som ofta finns i en förenings <span data-term="arsredovisning" role="button" tabindex="0" aria-describedby="term-hint" class="term">årsredovisning</span>. Vi förklarar vad de betyder – vi bedömer inte föreningen och ger inga ekonomiska råd.</p>
+    <p id="term-hint" class="inline-flex items-start gap-1.5 text-label-sm text-muted"><span class="material-symbols-outlined text-[15px] text-brand shrink-0" aria-hidden="true">auto_awesome</span><span>Markera ett ord eller en kort fras och välj Förklara med AI. I prototypen är svaren förskrivna.</span></p>
+  </section>
+
+  <!-- Underlaget -->
+  <section class="bg-white border border-line rounded-lg p-4 flex gap-3" aria-labelledby="doc-heading">
+    <span class="w-10 h-10 rounded bg-birch-soft flex items-center justify-center shrink-0" aria-hidden="true">
+      <span class="material-symbols-outlined text-birch-ink text-[22px]">description</span>
+    </span>
+    <div class="flex flex-col gap-1 min-w-0">
+      <h2 id="doc-heading" class="text-label-lg text-ink">Underlag: årsredovisning 2025</h2>
+      <p data-ask-ai class="text-body-sm text-muted">Ett påhittat exempel för prototypen. En riktig årsredovisning kan du be mäklaren eller föreningen om.</p>
+      <span class="self-start mt-1 inline-flex items-center gap-1.5 text-label-sm text-birch-ink bg-birch-soft px-2.5 py-1 rounded-full">
+        <span class="material-symbols-outlined text-[14px]">science</span>Prototyp · påhittat dokument
+      </span>
+    </div>
+  </section>
+
+  <!-- Föreningen i korthet -->
+  <section class="flex flex-col gap-2" aria-labelledby="facts-heading">
+    <h2 id="facts-heading" class="text-label-lg text-ink">Föreningen i korthet</h2>
+    <dl class="grid grid-cols-2 gap-2">
+      <div class="bg-white border border-line rounded p-3"><dt class="text-label-sm text-muted">Lägenheter</dt><dd class="text-h3 text-ink mt-0.5">32</dd></div>
+      <div class="bg-white border border-line rounded p-3"><dt class="text-label-sm text-muted">Byggår</dt><dd class="text-h3 text-ink mt-0.5">1964</dd></div>
+    </dl>
+  </section>
+
+  <!-- Nyckeltal -->
+  <section class="flex flex-col gap-2" aria-labelledby="kpi-heading">
+    <div class="flex items-baseline justify-between gap-2">
+      <h2 id="kpi-heading" class="text-label-lg text-ink"><span data-term="nyckeltal" role="button" tabindex="0" aria-describedby="term-hint" class="term">Nyckeltal</span> i årsredovisningen</h2>
+      <span class="text-label-sm text-muted whitespace-nowrap">1 av 4 i prototypen</span>
+    </div>
+
+    <a href="4_Lan_per_kvm.html" class="bg-white border-[1.5px] border-brand rounded-lg p-4 flex flex-col gap-3 hover:bg-white/70 transition-colors">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-h3 text-ink">Lån per m²</p>
+          <p class="inline-flex items-center gap-1 text-label-sm text-muted mt-1">
+            <span class="material-symbols-outlined text-[14px]">event</span>Redovisat för 2025
+          </p>
+        </div>
+        <p class="text-h2 font-bold text-ink tracking-tight whitespace-nowrap">5 000 kr/m²</p>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-3 border-t border-line">
+        <span class="inline-flex items-start gap-1.5 text-label-sm text-muted">
+          <span class="material-symbols-outlined text-[14px] text-birch-ink">menu_book</span>Källa: påhittad årsredovisning
+        </span>
+        <span class="inline-flex items-center gap-0.5 text-label-lg text-brand shrink-0">Förklara<span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span></span>
+      </div>
+    </a>
+
+    <ul class="flex flex-col gap-2" aria-label="Nyckeltal som inte ingår i prototypen">
+      <li>
+        <button type="button" data-not-in-prototype="Sparande till underhåll ingår inte i prototypen ännu." class="w-full text-left bg-white/60 border border-dashed border-sage rounded-lg px-4 py-3 flex items-center justify-between gap-3">
+          <span class="text-body text-ink">Sparande till underhåll</span>
+          <span class="text-label-sm text-muted whitespace-nowrap">Ingår inte än</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" data-not-in-prototype="Räntekänslighet ingår inte i prototypen ännu." class="w-full text-left bg-white/60 border border-dashed border-sage rounded-lg px-4 py-3 flex items-center justify-between gap-3">
+          <span class="text-body text-ink">Räntekänslighet</span>
+          <span class="text-label-sm text-muted whitespace-nowrap">Ingår inte än</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" data-not-in-prototype="Årsavgift per m² ingår inte i prototypen ännu." class="w-full text-left bg-white/60 border border-dashed border-sage rounded-lg px-4 py-3 flex items-center justify-between gap-3">
+          <span class="text-body text-ink">Årsavgift per m²</span>
+          <span class="text-label-sm text-muted whitespace-nowrap">Ingår inte än</span>
+        </button>
+      </li>
+    </ul>
+    <p data-ask-ai class="text-body-sm text-muted">Inga värden visas för nyckeltal som inte är med i prototypen.</p>
+  </section>
+
+  <a href="4_Lan_per_kvm.html" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded bg-brand hover:bg-brand-dark text-white text-label-lg transition-colors">
+    Förklara lån per m²<span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+  </a>
+</main>
+
+<nav aria-label="Huvudmeny" class="sticky bottom-0 z-40 bg-sand/95 backdrop-blur-md border-t border-line">
+  <div class="h-16 px-4 flex justify-around items-center">
+    <a href="1_Sokresultat.html" aria-current="page" class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-brand">
+      <span class="px-4 py-0.5 rounded-full bg-sage-soft"><span class="material-symbols-outlined fill text-[22px]">search</span></span>
+      <span class="text-label-sm font-semibold mt-0.5">Sök</span>
+    </a>
+    <a href="#" data-not-in-prototype="Sparade ingår inte i prototypen ännu." class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]">bookmark</span></span>
+      <span class="text-label-sm mt-0.5">Sparade</span>
+    </a>
+    <a href="#" data-not-in-prototype="Om konceptet ingår inte i prototypen ännu." class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]">info</span></span>
+      <span class="text-label-sm mt-0.5">Om konceptet</span>
+    </a>
+  </div>
+</nav>
+</div>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/term-help.js"></script>
+</body>
+</html>

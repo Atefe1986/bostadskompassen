@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Bostadskompassen – Föreningens ekonomi</title>
+<link rel="stylesheet" href="assets/css/app.css"/>
+</head>
+<body class="bg-sand text-ink">
+
+<header class="sticky top-0 z-40 bg-sand/90 backdrop-blur-md border-b border-line">
+  <div class="h-16 px-5 flex items-center gap-3">
+    <a href="2_Bostadens_detaljsida.html" aria-label="Tillbaka till Exempelvägen 12" class="-ml-2 w-11 h-11 rounded-full flex items-center justify-center text-ink hover:bg-badge shrink-0">
+      <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+    </a>
+    <div class="flex flex-col min-w-0 flex-1">
+      <span class="text-label-sm font-semibold text-brand tracking-wide">Bostadskompassen</span>
+      <span class="text-h3 text-ink truncate">Föreningens ekonomi</span>
+    </div>
+    <div class="flex items-center bg-badge rounded-full p-1 shrink-0" role="group" aria-label="Välj språk" data-lang-group="app">
+      <button type="button" data-lang="sv" aria-pressed="true" class="h-10 px-3.5 rounded-full text-label bg-brand text-white">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false" class="h-10 px-3.5 rounded-full text-label text-muted">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="px-5 pt-5 pb-8 flex flex-col gap-6">
+
+  <!-- Intro -->
+  <section class="flex flex-col gap-2">
+    <p class="self-start inline-flex items-center gap-1.5 text-label-sm text-muted bg-white border border-line px-2.5 py-1 rounded-full">
+      <span class="material-symbols-outlined text-[15px] text-brand">apartment</span>Exempelvägen 12 · BRF Exempelgläntan
+    </p>
+    <h1 class="text-h1 text-brand-dark tracking-tight">Förstå föreningens ekonomi</h1>
+    <p class="text-body text-muted">Här förklarar vi ett nyckeltal från föreningens årsredovisning med enkla ord. Det är en förklaring – inte en bedömning av föreningen och inget ekonomiskt råd.</p>
+    <p class="self-start inline-flex items-center gap-1.5 text-label-sm text-birch-ink bg-birch-soft px-2.5 py-1 rounded-full">
+      <span class="material-symbols-outlined text-[14px]">science</span>Prototyp · påhittade exempeluppgifter
+    </p>
+  </section>
+
+  <!-- Steg 1: Nyckeltalet -->
+  <section class="flex flex-col gap-2" aria-labelledby="s1">
+    <h2 id="s1" class="inline-flex items-center gap-2 text-label-lg text-brand">
+      <span class="w-6 h-6 rounded-full bg-brand text-white text-label flex items-center justify-center" aria-hidden="true">1</span>Nyckeltalet
+    </h2>
+    <div class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-h3 text-ink">Lån per m²</p>
+          <p class="inline-flex items-center gap-1 text-label-sm text-muted mt-1">
+            <span class="material-symbols-outlined text-[14px]">event</span>Redovisat för 2025
+          </p>
+        </div>
+        <p class="text-h2 font-bold text-ink tracking-tight whitespace-nowrap">5 000 kr/m²</p>
+      </div>
+      <p class="self-start inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded bg-badge text-label-sm text-muted">
+        <span class="material-symbols-outlined text-[14px] text-birch-ink">menu_book</span>
+        <span>Källa (exempel): Påhittat exempel ur BRF Exempelgläntans årsredovisning 2025</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Steg 2: Vad betyder det? -->
+  <section class="flex flex-col gap-2" aria-labelledby="s2">
+    <h2 id="s2" class="inline-flex items-center gap-2 text-label-lg text-brand">
+      <span class="w-6 h-6 rounded-full bg-brand text-white text-label flex items-center justify-center" aria-hidden="true">2</span>Vad betyder det?
+    </h2>
+    <div class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-label-sm text-muted">Förklaringen på</span>
+        <div class="flex items-center bg-badge rounded-full p-1" role="group" aria-label="Språk för förklaringen" data-lang-group="explain">
+          <button type="button" data-lang="sv" aria-pressed="true" class="h-10 px-3.5 rounded-full text-label bg-brand text-white">Svenska</button>
+          <button type="button" data-lang="en" aria-pressed="false" class="h-10 px-3.5 rounded-full text-label text-muted">English</button>
+        </div>
+      </div>
+
+      <p id="explain-sv" lang="sv" class="text-body-lg text-ink">Lån per kvadratmeter visar hur stora lån bostadsrättsföreningen har i förhållande till den totala boytan i huset. Det är föreningens gemensamma lån – inte ditt personliga bolån.</p>
+      <div id="explain-en" lang="en" class="hidden flex-col gap-2">
+        <p class="text-body-lg text-ink">Debt per square meter shows the housing association’s total loans relative to the building’s total residential area. This is the association’s collective debt, not your personal mortgage.</p>
+        <p class="inline-flex items-start gap-1.5 text-label-sm text-muted bg-sand rounded p-2.5">
+          <span class="material-symbols-outlined text-[15px] text-birch-ink">translate</span>
+          <span>Automatisk översättning – kontrollera mot den svenska texten.<br/>Automatic translation – please check against the Swedish text.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steg 3: Vad visar måttet inte? -->
+  <section class="flex flex-col gap-2" aria-labelledby="s3">
+    <h2 id="s3" class="inline-flex items-center gap-2 text-label-lg text-brand">
+      <span class="w-6 h-6 rounded-full bg-brand text-white text-label flex items-center justify-center" aria-hidden="true">3</span>Vad visar måttet inte?
+    </h2>
+    <div class="bg-white border border-line rounded-lg p-4 flex gap-3">
+      <span class="material-symbols-outlined text-birch-ink text-[22px] shrink-0" aria-hidden="true">visibility_off</span>
+      <p class="text-body text-ink">Kommande renoveringar och eventuella ränteändringar framgår inte av det här enskilda måttet.</p>
+    </div>
+  </section>
+
+  <!-- Steg 4: Frågan -->
+  <section class="flex flex-col gap-2" aria-labelledby="s4">
+    <h2 id="s4" class="inline-flex items-center gap-2 text-label-lg text-brand">
+      <span class="w-6 h-6 rounded-full bg-brand text-white text-label flex items-center justify-center" aria-hidden="true">4</span>Din fråga inför visningen
+    </h2>
+    <div class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3">
+      <p class="text-body-sm text-muted">Ett förslag på fråga till mäklaren eller föreningens styrelse. Du kan ändra texten innan du kopierar den.</p>
+      <div class="flex items-center justify-between">
+        <label for="question" class="text-label text-ink">Förslag på fråga</label>
+        <span id="counter" class="text-label-sm text-muted" aria-live="polite"></span>
+      </div>
+      <textarea id="question" rows="4" class="w-full bg-white border-[1.5px] border-sage rounded p-3 text-body-lg text-ink resize-none outline-none focus:border-brand focus:ring-[3px] focus:ring-brand/15">Hur ser föreningens plan ut för att hantera sina lån, och finns det något som kan påverka månadsavgiften?</textarea>
+      <button id="copy" type="button" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded bg-brand hover:bg-brand-dark text-white text-label-lg transition-colors">
+        <span id="copy-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">content_copy</span><span id="copy-text">Kopiera fråga</span>
+      </button>
+      <p class="text-body-sm text-muted text-center">Frågan kopieras så att du kan klistra in den i ett eget meddelande.</p>
+      <p id="copy-status" class="sr-only" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<nav aria-label="Huvudmeny" class="sticky bottom-0 z-40 bg-sand/95 backdrop-blur-md border-t border-line">
+  <div class="h-16 px-4 flex justify-around items-center">
+    <a href="1_Start_och_Sokning.html" aria-current="page" class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-brand">
+      <span class="px-4 py-0.5 rounded-full bg-sage-soft"><span class="material-symbols-outlined fill text-[22px]">search</span></span>
+      <span class="text-label-sm font-semibold mt-0.5">Sök</span>
+    </a>
+    <a href="#" class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]">bookmark</span></span>
+      <span class="text-label-sm mt-0.5">Sparade</span>
+    </a>
+    <a href="#" class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]">info</span></span>
+      <span class="text-label-sm mt-0.5">Om konceptet</span>
+    </a>
+  </div>
+</nav>
+
+<script>
+  function setPressed(btn, on) {
+    btn.setAttribute('aria-pressed', on);
+    btn.classList.toggle('bg-brand', on);
+    btn.classList.toggle('text-white', on);
+    btn.classList.toggle('text-muted', !on);
+  }
+  document.querySelectorAll('[data-lang-group] button').forEach(b => b.addEventListener('click', () => {
+    const group = b.parentElement;
+    group.querySelectorAll('button').forEach(x => setPressed(x, x === b));
+    if (group.dataset.langGroup === 'explain') {
+      const en = b.dataset.lang === 'en';
+      document.getElementById('explain-sv').classList.toggle('hidden', en);
+      const enBox = document.getElementById('explain-en');
+      enBox.classList.toggle('hidden', !en);
+      enBox.classList.toggle('flex', en);
+    }
+  }));
+
+  const q = document.getElementById('question');
+  const counter = document.getElementById('counter');
+  const updateCount = () => { counter.textContent = q.value.length + ' tecken'; };
+  q.addEventListener('input', updateCount);
+  updateCount();
+
+  document.getElementById('copy').addEventListener('click', () => {
+    const done = () => {
+      document.getElementById('copy-icon').textContent = 'check';
+      document.getElementById('copy-text').textContent = 'Kopierad';
+      document.getElementById('copy-status').textContent = 'Frågan är kopierad.';
+      setTimeout(() => {
+        document.getElementById('copy-icon').textContent = 'content_copy';
+        document.getElementById('copy-text').textContent = 'Kopiera fråga';
+        document.getElementById('copy-status').textContent = '';
+      }, 2500);
+    };
+    const fallback = () => { q.select(); document.execCommand('copy'); done(); };
+    if (navigator.clipboard) navigator.clipboard.writeText(q.value).then(done).catch(fallback);
+    else fallback();
+  });
+</script>
+</body>
+</html>

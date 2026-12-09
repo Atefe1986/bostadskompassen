@@ -1,0 +1,22 @@
+{
+  "name": "bostadskompassen-prototyp",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Bostadskompassen BRF guide – high-fidelity mobile prototype (iteration 2: six-screen clickable flow)",
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/vendor-assets.mjs",
+    "build:css": "tailwindcss -c tailwind.config.cjs -i src/input.css -o iteration_1/assets/css/app.css --minify && tailwindcss -c tailwind.config.cjs -i src/input.css -o iteration_2/assets/css/app.css --minify",
+    "build": "npm run vendor && npm run build:css",
+    "dev": "npm run build && node server.mjs",
+    "dev:ai": "npm run build && node --env-file=.env.local server.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "material-symbols": "^0.49.0",
+    "tailwindcss": "^3.4.19"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
+}

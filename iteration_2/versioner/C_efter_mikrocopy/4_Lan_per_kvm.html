@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Bostadskompassen – Lån per m²</title>
+<link rel="stylesheet" href="assets/css/app.css"/>
+</head>
+<body class="bg-badge text-ink" data-term-screen="explain">
+<div class="max-w-[430px] mx-auto min-h-screen bg-sand flex flex-col">
+
+<header class="sticky top-0 z-40 bg-sand/90 backdrop-blur-md border-b border-line">
+  <div class="h-16 px-5 flex items-center gap-3">
+    <a href="3_Ekonomi.html" aria-label="Tillbaka till föreningens ekonomi" class="-ml-2 w-11 h-11 rounded-full flex items-center justify-center text-ink hover:bg-badge shrink-0">
+      <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+    </a>
+    <div class="flex flex-col min-w-0 flex-1">
+      <span class="text-label-sm font-semibold text-brand tracking-wide">Bostadskompassen</span>
+      <span class="text-h3 text-ink truncate">Lån per m²</span>
+    </div>
+    <div class="flex items-center bg-badge rounded-full p-1 shrink-0" role="group" aria-label="Välj språk" data-lang-group="app">
+      <button type="button" data-lang="sv" aria-pressed="true" class="h-10 px-3.5 rounded-full text-label bg-brand text-white">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false" class="h-10 px-3.5 rounded-full text-label text-muted">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 px-5 pt-4 pb-8 flex flex-col gap-6">
+
+  <ol class="grid grid-cols-3 gap-2" aria-label="Steg inför visningen">
+    <li class="flex flex-col gap-1.5"><span class="h-1.5 rounded-full bg-brand"></span><span class="text-label-sm text-brand">1 · Översikt</span></li>
+    <li class="flex flex-col gap-1.5" aria-current="step"><span class="h-1.5 rounded-full bg-brand"></span><span class="text-label-sm font-semibold text-brand">2 · Förklaring</span></li>
+    <li class="flex flex-col gap-1.5"><span class="h-1.5 rounded-full bg-sage-soft"></span><span class="text-label-sm text-muted">3 · Fråga</span></li>
+  </ol>
+
+  <section class="flex flex-col gap-3">
+    <h1 class="text-h1 text-brand-dark tracking-tight">Vad betyder lån per m²?</h1>
+    <div class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-label text-brand">BRF Exempelgläntan</p>
+          <p class="inline-flex items-center gap-1 text-label-sm text-muted mt-1">
+            <span class="material-symbols-outlined text-[14px]">event</span>Redovisat för 2025
+          </p>
+        </div>
+        <p class="text-h2 font-bold text-ink tracking-tight whitespace-nowrap">5 000 kr/m²</p>
+      </div>
+      <p class="self-start inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded bg-badge text-label-sm text-muted">
+        <span class="material-symbols-outlined text-[14px] text-birch-ink">menu_book</span>
+        <span>Källa: påhittad årsredovisning 2025</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Med enkla ord -->
+  <section class="flex flex-col gap-2" aria-labelledby="plain-heading">
+    <h2 id="plain-heading" class="text-label-lg text-ink">Med enkla ord</h2>
+    <p id="term-hint" class="inline-flex items-start gap-1.5 text-label-sm text-muted"><span class="material-symbols-outlined text-[15px] text-brand shrink-0" aria-hidden="true">auto_awesome</span><span>Tryck på ett <span class="underline decoration-dotted decoration-sage decoration-2 underline-offset-4">understruket ord</span> eller markera högst åtta ord och välj Förklara med AI.</span></p>
+    <div class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3">
+      <!-- Språket styrs av SV / EN i sidhuvudet; texten byts på plats (i18n.js). -->
+      <p id="explain" data-ask-ai class="text-body-lg text-ink"><span data-term="lan-per-kvm" role="button" tabindex="0" aria-describedby="term-hint" class="term">Lån per m²</span> visar hur stora lån föreningen har i förhållande till husets totala <span data-term="boyta" role="button" tabindex="0" aria-describedby="term-hint" class="term">boyta</span>. Det är föreningens gemensamma lån – inte ditt eget <span data-term="bolan" role="button" tabindex="0" aria-describedby="term-hint" class="term">bolån</span>.</p>
+      <!-- Bara på engelska: förklaringen är en översättning. Länken visar originalet, den byter inte språk. -->
+      <div data-lang-only="en" lang="en" class="hidden flex flex-col gap-1 bg-sand rounded px-2.5 pt-2.5 pb-1">
+        <p class="inline-flex items-start gap-1.5 text-label-sm text-muted">
+          <span class="material-symbols-outlined text-[15px] text-birch-ink" aria-hidden="true">translate</span>
+          <span>Translated to make it easier to read. The Swedish text is the one that applies.</span>
+        </p>
+        <button type="button" data-disclosure aria-expanded="false" aria-controls="explain-original" class="self-start inline-flex items-center gap-0.5 min-h-[44px] text-label-sm font-semibold text-brand">
+          <span lang="sv" class="underline underline-offset-4">Visa svensk originaltext</span><span data-chevron class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+        </button>
+        <blockquote id="explain-original" lang="sv" translate="no" data-ask-ai class="hidden mb-1.5 border-l-[3px] border-sage pl-3 text-body text-ink">Lån per m² visar hur stora lån föreningen har i förhållande till husets totala boyta. Det är föreningens gemensamma lån – inte ditt eget bolån.</blockquote>
+      </div>
+
+      <!-- Så räknas det: visuell uträkning med påhittade exempelsiffror -->
+      <figure class="bg-sand rounded p-3 flex flex-col gap-2.5" aria-labelledby="calc-heading">
+        <div class="flex items-center justify-between gap-2">
+          <p id="calc-heading" class="text-label text-ink">Så räknas det</p>
+          <span class="inline-flex items-center gap-1 text-label-sm text-birch-ink bg-birch-soft px-2 py-0.5 rounded-full whitespace-nowrap">
+            <span class="material-symbols-outlined text-[13px]" aria-hidden="true">science</span>Påhittade siffror
+          </span>
+        </div>
+
+        <p class="sr-only">Räkneexempel: föreningens lån, 12 000 000 kronor, delat med husets totala boyta, 2 400 kvadratmeter, blir 5 000 kronor per kvadratmeter.</p>
+        <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-1.5" aria-hidden="true">
+          <div class="bg-white rounded px-2 py-2.5 flex flex-col items-center text-center gap-0.5">
+            <span class="material-symbols-outlined text-brand text-[20px]">account_balance</span>
+            <span class="text-label-sm text-muted">Föreningens lån</span>
+            <span class="text-[15px] leading-5 font-bold text-ink whitespace-nowrap tabular-nums">12 000 000 kr</span>
+          </div>
+          <span class="self-center text-h2 text-muted px-0.5">÷</span>
+          <div class="bg-white rounded px-2 py-2.5 flex flex-col items-center text-center gap-0.5">
+            <span class="material-symbols-outlined text-brand text-[20px]">square_foot</span>
+            <span class="text-label-sm text-muted">Husets totala boyta</span>
+            <span class="text-[15px] leading-5 font-bold text-ink whitespace-nowrap tabular-nums">2 400 m²</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-center gap-2 bg-brand text-white rounded px-3 py-2.5" aria-hidden="true">
+          <span class="text-h3 text-brand-mint">=</span>
+          <span class="text-h3 font-bold tabular-nums">5 000 kr/m²</span>
+          <span class="text-label-sm text-white/80">lån per m²</span>
+        </div>
+
+        <figcaption data-ask-ai class="text-label-sm text-muted">Räkneexempel med påhittade siffror för prototypen, valda så att de ger samma resultat som exemplet ovan. Det är inte uppgifter ur en riktig årsredovisning.</figcaption>
+      </figure>
+      <p class="self-start inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded bg-badge text-label-sm text-muted">
+        <span class="material-symbols-outlined text-[14px] text-birch-ink">menu_book</span>
+        <span>Källa: allmän förklaring skriven för prototypen</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Vad måttet inte visar -->
+  <section class="flex flex-col gap-2" aria-labelledby="not-heading">
+    <h2 id="not-heading" class="text-label-lg text-ink">Det här visar måttet inte</h2>
+    <div class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3">
+      <ul class="flex flex-col gap-3">
+        <li data-ask-ai class="flex gap-3"><span class="material-symbols-outlined text-birch-ink text-[22px] shrink-0" aria-hidden="true">construction</span><span class="text-body text-ink">Om föreningen planerar renoveringar som kan behöva nya lån.</span></li>
+        <li data-ask-ai class="flex gap-3"><span class="material-symbols-outlined text-birch-ink text-[22px] shrink-0" aria-hidden="true">percent</span><span class="text-body text-ink">Hur räntan på lånen kan ändras och vad det kan betyda för <span data-term="manadsavgift" role="button" tabindex="0" aria-describedby="term-hint" class="term">avgiften</span>.</span></li>
+        <li data-ask-ai class="flex gap-3"><span class="material-symbols-outlined text-birch-ink text-[22px] shrink-0" aria-hidden="true">savings</span><span class="text-body text-ink">Hur mycket föreningen sparar till underhåll.</span></li>
+        <li data-ask-ai class="flex gap-3"><span class="material-symbols-outlined text-birch-ink text-[22px] shrink-0" aria-hidden="true">balance</span><span class="text-body text-ink">Om nivån passar just den här föreningen. Det beror bland annat på husets ålder och skick.</span></li>
+      </ul>
+      <p data-ask-ai class="text-body-sm text-muted bg-sand rounded p-3">Det här är en förklaring, inte en bedömning av föreningen och inget ekonomiskt råd. Därför är det bra att fråga en person.</p>
+    </div>
+  </section>
+
+  <a href="5_Fraga.html" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded bg-brand hover:bg-brand-dark text-white text-label-lg transition-colors">
+    Få ett förslag på fråga<span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+  </a>
+</main>
+
+<nav aria-label="Huvudmeny" class="sticky bottom-0 z-40 bg-sand/95 backdrop-blur-md border-t border-line">
+  <div class="h-16 px-4 flex justify-around items-center">
+    <a href="1_Sokresultat.html" aria-current="page" class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-brand">
+      <span class="px-4 py-0.5 rounded-full bg-sage-soft"><span class="material-symbols-outlined fill text-[22px]">search</span></span>
+      <span class="text-label-sm font-semibold mt-0.5">Sök</span>
+    </a>
+    <a href="#" data-not-in-prototype="Sparade ingår inte i prototypen ännu." class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]">bookmark</span></span>
+      <span class="text-label-sm mt-0.5">Sparade</span>
+    </a>
+    <a href="#" data-not-in-prototype="Om konceptet ingår inte i prototypen ännu." class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]">info</span></span>
+      <span class="text-label-sm mt-0.5">Om konceptet</span>
+    </a>
+  </div>
+</nav>
+</div>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/term-help.js"></script>
+</body>
+</html>

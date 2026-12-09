@@ -1,0 +1,118 @@
+{
+  "SV1_1_Sokresultat.png": {
+    "lang": "sv",
+    "w": 390,
+    "h": 1234,
+    "mark": null,
+    "text": []
+  },
+  "SV2_2_Bostaden.png": {
+    "lang": "sv",
+    "w": 390,
+    "h": 1640,
+    "mark": {
+      "x": 40,
+      "y": 905,
+      "r": 350,
+      "b": 953
+    },
+    "text": [
+      "Se ekonomin i tre stegarrow_forward"
+    ]
+  },
+  "SV3_3_Ekonomi.png": {
+    "lang": "sv",
+    "w": 390,
+    "h": 1212,
+    "mark": {
+      "x": 20,
+      "y": 336,
+      "r": 370,
+      "b": 364
+    },
+    "text": [
+      "auto_awesomeTryck på ett understruket ord eller markera högst åtta ord och välj Förklara med AI."
+    ]
+  },
+  "SV4_4_Lan_per_kvm.png": {
+    "lang": "sv",
+    "w": 390,
+    "h": 1382,
+    "mark": {
+      "x": 20,
+      "y": 341,
+      "r": 370,
+      "b": 369
+    },
+    "text": [
+      "auto_awesomeTryck på ett understruket ord eller markera högst åtta ord och välj Förklara med AI."
+    ]
+  },
+  "SV5_5_Fraga.png": {
+    "lang": "sv",
+    "w": 390,
+    "h": 902,
+    "mark": null,
+    "text": []
+  },
+  "SV6_6_Kopierad.png": {
+    "lang": "sv",
+    "w": 390,
+    "h": 844,
+    "mark": {
+      "x": 35,
+      "y": 139,
+      "r": 355,
+      "b": 327
+    },
+    "text": [
+      "check_circle",
+      "Frågan är kopierad",
+      "Klistra in den i ett meddelande till mäklaren eller föreningens styrelse. Ingenting har skickats."
+    ]
+  },
+  "EN2_2_Bostaden.png": {
+    "lang": "en",
+    "w": 390,
+    "h": 1732,
+    "mark": {
+      "x": 40,
+      "y": 961,
+      "r": 350,
+      "b": 1009
+    },
+    "text": [
+      "See the finances in three stepsarrow_forward"
+    ]
+  },
+  "EN4_4_Lan_per_kvm.png": {
+    "lang": "en",
+    "w": 390,
+    "h": 1608,
+    "mark": {
+      "x": 20,
+      "y": 375,
+      "r": 370,
+      "b": 403
+    },
+    "text": [
+      "auto_awesomeTap an underlined word or select up to eight words and choose Explain with AI."
+    ]
+  },
+  "EN6_6_Kopierad.png": {
+    "lang": "en",
+    "w": 390,
+    "h": 866,
+    "mark": {
+      "x": 35,
+      "y": 139,
+      "r": 355,
+      "b": 327
+    },
+    "text": [
+      "check_circle",
+      "The question is copied",
+      "Paste it into a message to the estate agent or the association’s board. Nothing has been sent."
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Bostadskompassen – Om appen</title>
+<link rel="stylesheet" href="assets/css/app.css"/>
+</head>
+<body class="bg-badge text-ink" data-page="9">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded">Hoppa till innehållet</a>
+<div class="max-w-[430px] mx-auto min-h-screen bg-sand flex flex-col">
+
+<header class="sticky top-0 z-40 bg-sand/90 backdrop-blur-md border-b border-line">
+  <div class="min-h-16 py-2 px-5 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-full bg-brand flex items-center justify-center shrink-0" aria-hidden="true">
+      <span class="material-symbols-outlined text-white text-[22px]">explore</span>
+    </div>
+    <div class="flex flex-col min-w-0 flex-1">
+      <span class="text-label-sm font-semibold text-brand tracking-wide">Bostadskompassen</span>
+      <span class="text-h3 text-ink truncate">Om appen</span>
+    </div>
+    <div class="flex items-center bg-badge rounded-full p-1 shrink-0" role="group" aria-label="Välj språk" data-lang-group="app">
+      <button type="button" data-lang="sv" aria-pressed="true" class="h-10 px-3.5 rounded-full text-label bg-brand text-white">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false" class="h-10 px-3.5 rounded-full text-label text-muted">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="flex-1 px-5 pt-5 pb-8 flex flex-col gap-5">
+  <section class="flex flex-col gap-2">
+    <h1 class="text-h1 text-brand-dark tracking-tight">Om Bostadskompassen</h1>
+    <p class="text-body text-ink">Bostadskompassen är en app för dig som ska köpa din första bostadsrätt. Den förklarar uppgifter om bostaden och föreningen med enkla ord, på svenska eller engelska, och hjälper dig att formulera frågor inför visningen.</p>
+  </section>
+
+  <section class="bg-white border border-line rounded-lg p-4 flex flex-col gap-2" aria-labelledby="om-advice">
+    <h2 id="om-advice" class="text-h3 text-ink">Förklaringar, inte råd</h2>
+    <p class="text-body text-ink">Appen förklarar vad ett nyckeltal visar och vad det inte visar. Den bedömer inte föreningen och ger inga ekonomiska råd. Fråga mäklaren, föreningens styrelse eller en rådgivare när du ska fatta beslut.</p>
+  </section>
+
+  <section class="bg-white border border-line rounded-lg p-4 flex flex-col gap-2" aria-labelledby="om-ai">
+    <h2 id="om-ai" class="text-h3 text-ink">Förklara med AI</h2>
+    <p class="text-body text-ink">Förklaringar av vanliga ord är förskrivna och granskade och märks ”Förskrivet svar · inte från AI”. Svar från AI märks ”Svar från AI · kan innehålla fel”.</p>
+  </section>
+
+  <section class="bg-white border border-line rounded-lg p-4 flex flex-col gap-2" aria-labelledby="om-login">
+    <h2 id="om-login" class="text-h3 text-ink">Inloggning och dina frågor</h2>
+    <p class="text-body text-ink">Inloggningen är en testinloggning: inget mejl skickas och ingen riktig BankID-identifiering görs. Dina sparade frågor finns bara i den här webbläsaren, separat för varje profil. Bostadskompassen skickar aldrig frågor till mäklaren.</p>
+  </section>
+
+  <section class="bg-white border border-line rounded-lg p-4 flex flex-col gap-2" aria-labelledby="om-read">
+    <h2 id="om-read" class="text-h3 text-ink">Läs upp</h2>
+    <p class="text-body text-ink">Knappen Läs upp använder webbläsarens egen talsyntes. Fungerar den inte i din webbläsare kan du använda enhetens skärmläsare.</p>
+  </section>
+
+  <a href="0_Start.html" class="self-start inline-flex items-center gap-1 min-h-[44px] text-label-lg text-brand underline underline-offset-4">Till startsidan</a>
+</main>
+
+<nav aria-label="Huvudmeny" class="sticky bottom-0 z-40 bg-sand/95 backdrop-blur-md border-t border-line">
+  <div class="min-h-16 px-2 py-1 grid grid-cols-4 items-center">
+    <a href="1_Sokresultat.html" class="flex flex-col items-center justify-center min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">search</span></span>
+      <span class="text-label-sm mt-0.5 text-center">Sök</span>
+    </a>
+    <a href="7_Mina_fragor.html" class="flex flex-col items-center justify-center min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">bookmarks</span></span>
+      <span class="text-label-sm mt-0.5 text-center">Mina frågor</span>
+    </a>
+    <a href="8_Konto.html" class="flex flex-col items-center justify-center min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_circle</span></span>
+      <span class="text-label-sm mt-0.5 text-center">Konto</span>
+    </a>
+    <a href="9_Om.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] text-brand">
+      <span class="px-4 py-0.5 rounded-full bg-sage-soft"><span class="material-symbols-outlined fill text-[22px]" aria-hidden="true">info</span></span>
+      <span class="text-label-sm font-semibold mt-0.5 text-center">Om appen</span>
+    </a>
+  </div>
+</nav>
+</div>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

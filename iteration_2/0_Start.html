@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Bostadskompassen – Välkommen</title>
+<link rel="stylesheet" href="assets/css/app.css"/>
+</head>
+<body class="bg-badge text-ink" data-page="start">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded">Hoppa till innehållet</a>
+<div class="max-w-[430px] mx-auto min-h-screen bg-sand flex flex-col">
+
+<header class="sticky top-0 z-40 bg-sand/90 backdrop-blur-md border-b border-line">
+  <div class="min-h-16 py-2 px-5 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-full bg-brand flex items-center justify-center shrink-0" aria-hidden="true">
+      <span class="material-symbols-outlined text-white text-[22px]">explore</span>
+    </div>
+    <div class="flex flex-col min-w-0 flex-1">
+      <span class="text-label-sm font-semibold text-brand tracking-wide">Bostadskompassen</span>
+      <span class="text-h3 text-ink truncate">Välkommen</span>
+    </div>
+    <div class="flex items-center bg-badge rounded-full p-1 shrink-0" role="group" aria-label="Välj språk" data-lang-group="app">
+      <button type="button" data-lang="sv" aria-pressed="true" class="h-10 px-3.5 rounded-full text-label bg-brand text-white">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false" class="h-10 px-3.5 rounded-full text-label text-muted">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="flex-1 px-5 pt-6 pb-8 flex flex-col gap-6">
+
+  <section class="flex flex-col gap-3">
+    <h1 class="text-h1 text-brand-dark tracking-tight">Förstå bostadsrätten och föreningen innan visningen</h1>
+    <p class="text-body text-muted">Bostadskompassen förklarar uppgifter om en bostad och dess förening med enkla ord, på svenska eller engelska. Spara frågor som du vill ställa till mäklaren.</p>
+  </section>
+
+  <ul class="flex flex-col gap-2" aria-label="Det här kan du göra">
+    <li class="flex items-center gap-3 text-body text-ink"><span class="w-9 h-9 rounded-full bg-sage-soft flex items-center justify-center shrink-0" aria-hidden="true"><span class="material-symbols-outlined text-brand text-[20px]">apartment</span></span>Se bostaden och föreningens ekonomi</li>
+    <li class="flex items-center gap-3 text-body text-ink"><span class="w-9 h-9 rounded-full bg-sage-soft flex items-center justify-center shrink-0" aria-hidden="true"><span class="material-symbols-outlined text-brand text-[20px]">menu_book</span></span>Få svåra ord förklarade</li>
+    <li class="flex items-center gap-3 text-body text-ink"><span class="w-9 h-9 rounded-full bg-sage-soft flex items-center justify-center shrink-0" aria-hidden="true"><span class="material-symbols-outlined text-brand text-[20px]">bookmarks</span></span>Spara frågor inför visningen</li>
+  </ul>
+
+  <!-- Inte inloggad -->
+  <section id="signed-out" class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3" aria-labelledby="login-heading">
+    <h2 id="login-heading" class="text-h3 text-ink">Logga in för att spara dina frågor</h2>
+    <a href="0_Logga_in.html?m=email" class="flex items-center gap-3 w-full min-h-[52px] px-4 rounded bg-brand hover:bg-brand-dark text-white text-label-lg transition-colors">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mail</span><span class="flex-1">Fortsätt med e-post</span><span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+    </a>
+    <a href="0_Logga_in.html?m=bankid" class="flex items-center gap-3 w-full min-h-[52px] px-4 rounded bg-white border-[1.5px] border-brand text-brand text-label-lg hover:bg-sand transition-colors">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span><span class="flex-1">Fortsätt med BankID</span><span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+    </a>
+    <p class="text-body-sm text-muted">Testinloggning – inget mejl skickas och ingen riktig BankID-identifiering görs.</p>
+    <a href="1_Sokresultat.html" class="self-center inline-flex items-center gap-1 min-h-[44px] text-label-lg text-brand underline underline-offset-4">Utforska utan att logga in</a>
+  </section>
+
+  <!-- Inloggad (fylls i av login.js) -->
+  <section id="signed-in" data-dyn class="hidden bg-white border border-line rounded-lg p-4 flex flex-col gap-3" aria-live="polite"></section>
+
+  <a href="9_Om.html" class="self-center inline-flex items-center gap-1 min-h-[44px] text-label-lg text-brand">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>Om appen
+  </a>
+</main>
+</div>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/login.js"></script>
+</body>
+</html>

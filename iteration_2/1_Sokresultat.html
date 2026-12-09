@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Bostadskompassen – Sökresultat</title>
+<link rel="stylesheet" href="assets/css/app.css"/>
+</head>
+<body class="bg-badge text-ink" data-page="1">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded">Hoppa till innehållet</a>
+<div class="max-w-[430px] mx-auto min-h-screen bg-sand flex flex-col">
+
+<header class="sticky top-0 z-40 bg-sand/90 backdrop-blur-md border-b border-line">
+  <div class="min-h-16 py-2 px-5 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-full bg-brand flex items-center justify-center shrink-0" aria-hidden="true">
+      <span class="material-symbols-outlined text-white text-[22px]">explore</span>
+    </div>
+    <div class="flex flex-col min-w-0 flex-1">
+      <span class="text-label-sm font-semibold text-brand tracking-wide">Bostadskompassen</span>
+      <span class="text-h3 text-ink truncate">Sökresultat</span>
+    </div>
+    <div class="flex items-center bg-badge rounded-full p-1 shrink-0" role="group" aria-label="Välj språk" data-lang-group="app">
+      <button type="button" data-lang="sv" aria-pressed="true" class="h-10 px-3.5 rounded-full text-label bg-brand text-white">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false" class="h-10 px-3.5 rounded-full text-label text-muted">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="flex-1 px-5 pt-5 pb-8 flex flex-col gap-6">
+
+  <section class="flex flex-col gap-2">
+    <h1 class="text-h1 text-brand-dark tracking-tight">Hitta en bostadsrätt och förstå föreningen</h1>
+    <p class="text-body text-muted">Se bostaden, förstå en del av föreningens ekonomi och gå därifrån med en fråga inför visningen.</p>
+  </section>
+
+  <!-- Fortsätt där du slutade (fylls i av search.js) -->
+  <div id="resume" data-dyn class="hidden"></div>
+
+  <section class="flex flex-col gap-3" aria-label="Sök och filtrera">
+    <div class="flex items-center gap-3 bg-white border-[1.5px] border-sage rounded px-4 py-2.5 focus-within:border-brand focus-within:ring-[3px] focus-within:ring-brand/15">
+      <span class="material-symbols-outlined text-brand text-[22px]" aria-hidden="true">search</span>
+      <div class="flex-1 min-w-0">
+        <label for="search" class="block text-label-sm text-muted">Område, gata eller förening</label>
+        <input id="search" type="search" value="Teststad" autocomplete="off" aria-describedby="search-note" class="w-full bg-transparent text-h3 text-ink outline-none p-0 [&::-webkit-search-cancel-button]:hidden"/>
+      </div>
+      <button id="search-clear" type="button" aria-label="Rensa sökningen" class="w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-muted hover:bg-badge">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <p id="search-note" class="text-label-sm text-muted">Sök bland bostadsrätter till salu i Teststad.</p>
+
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter">
+      <button type="button" data-fixed-chip aria-pressed="true" class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-brand text-white">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apartment</span>Bostadsrätter
+      </button>
+      <button type="button" data-filter="rooms2" aria-pressed="true" class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-brand text-white">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">meeting_room</span>Minst 2 rum
+      </button>
+      <button type="button" data-filter="stable" aria-pressed="false" aria-describedby="stable-note" class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-badge text-ink">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">balance</span>Stabila BRF
+      </button>
+      <button id="price-toggle" type="button" aria-expanded="false" aria-controls="price-menu" class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-badge text-ink">
+        <span class="material-symbols-outlined text-[18px] text-muted" aria-hidden="true">payments</span><span id="price-label" data-dyn>Alla priser</span><span data-chevron class="material-symbols-outlined text-[18px] text-muted" aria-hidden="true">expand_more</span>
+      </button>
+      <button type="button" data-not-in-prototype="Fler filter kommer snart." class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-badge text-ink">
+        <span class="material-symbols-outlined text-[18px] text-muted" aria-hidden="true">tune</span>Fler filter
+      </button>
+    </div>
+
+    <fieldset id="price-menu" class="hidden bg-white border border-line rounded-lg p-3 flex flex-col gap-1">
+      <legend class="sr-only">Högsta pris</legend>
+      <p class="text-label-lg text-ink px-1 pb-1" aria-hidden="true">Högsta pris</p>
+      <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="price" value="" checked class="w-5 h-5 accent-brand"/><span class="text-body">Alla priser</span></label>
+      <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="price" value="2500000" class="w-5 h-5 accent-brand"/><span class="text-body">Högst 2 500 000 kr</span></label>
+      <label class="flex items-center gap-3 min-h-[44px] px-1 rounded hover:bg-sand cursor-pointer"><input type="radio" name="price" value="4000000" class="w-5 h-5 accent-brand"/><span class="text-body">Högst 4 000 000 kr</span></label>
+    </fieldset>
+
+    <p id="stable-note" class="hidden text-body-sm text-ink bg-white border border-line rounded p-3">
+      <span class="font-semibold">Stabila BRF</span> visar föreningar med lån per m² under 6 000 kr i den senaste årsredovisningen. Ett enda nyckeltal visar inte hela bilden. Filtret är ingen bedömning av föreningen.
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-3" aria-labelledby="result-heading">
+    <div class="flex items-baseline justify-between gap-2">
+      <h2 id="result-heading" data-dyn class="text-label-lg text-ink" aria-live="polite">2 bostäder i Teststad</h2>
+      <span class="text-label-sm text-muted">Sorterat på relevans</span>
+    </div>
+    <div id="results" data-dyn class="flex flex-col gap-4"></div>
+  </section>
+
+  <section class="bg-white border border-line rounded-lg p-4 flex gap-3">
+    <span class="material-symbols-outlined text-birch-ink text-[22px] shrink-0" aria-hidden="true">lightbulb</span>
+    <div class="flex flex-col gap-1">
+      <h2 class="text-label-lg text-ink">Vad innebär det att köpa en bostadsrätt?</h2>
+      <p class="text-body-sm text-muted">Du köper rätten att bo i lägenheten och blir medlem i en bostadsrättsförening. Föreningens lån, underhåll och ekonomi kan påverka din månadsavgift.</p>
+    </div>
+  </section>
+</main>
+
+<nav aria-label="Huvudmeny" class="sticky bottom-0 z-40 bg-sand/95 backdrop-blur-md border-t border-line">
+  <div class="min-h-16 px-2 py-1 grid grid-cols-4 items-center">
+    <a href="1_Sokresultat.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] text-brand">
+      <span class="px-4 py-0.5 rounded-full bg-sage-soft"><span class="material-symbols-outlined fill text-[22px]" aria-hidden="true">search</span></span>
+      <span class="text-label-sm font-semibold mt-0.5 text-center">Sök</span>
+    </a>
+    <a href="7_Mina_fragor.html" class="flex flex-col items-center justify-center min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">bookmarks</span></span>
+      <span class="text-label-sm mt-0.5 text-center">Mina frågor</span>
+    </a>
+    <a href="8_Konto.html" class="flex flex-col items-center justify-center min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_circle</span></span>
+      <span class="text-label-sm mt-0.5 text-center">Konto</span>
+    </a>
+    <a href="9_Om.html" class="flex flex-col items-center justify-center min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">info</span></span>
+      <span class="text-label-sm mt-0.5 text-center">Om appen</span>
+    </a>
+  </div>
+</nav>
+</div>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/search.js"></script>
+</body>
+</html>

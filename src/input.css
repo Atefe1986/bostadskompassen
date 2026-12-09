@@ -1,0 +1,86 @@
+/* Self-hosted fonts – no web access needed at runtime.
+   Files are copied from node_modules by `npm run vendor`. */
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('../fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('../fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url('../fonts/material-symbols-outlined.woff2') format('woff2');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { -webkit-font-smoothing: antialiased; }
+  ::-webkit-scrollbar { display: none; }
+  /* Synlig fokusram för tangentbord: mörkgrön ring med vit kant, syns på både ljus och grön botten. */
+  :focus-visible { outline: 3px solid #14422D; outline-offset: 2px; box-shadow: 0 0 0 2px #FFFFFF; }
+  .bg-brand :focus-visible { outline-color: #FFFFFF; box-shadow: 0 0 0 2px #14422D; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  /* Understruket exempelord som går att få förklarat (term-help.js) */
+  .term {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: #8A9A86;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    cursor: help;
+    border-radius: 3px;
+    -webkit-tap-highlight-color: rgba(45, 90, 67, 0.12);
+  }
+  .term:hover { text-decoration-color: #2D5A43; }
+  .term:focus-visible { outline: 2px solid #2D5A43; outline-offset: 2px; }
+  .term[aria-expanded="true"] { background: #D4E4CE; text-decoration-color: #2D5A43; }
+  /* Sparad fråga: knappen är låst men ska gå att läsa (inte grå "inaktiv"). */
+  /* Stor text: långa svenska sammansättningar i rubriker och fakta får brytas i stället för att flöda ut. */
+  h1, h2, h3, dt, dd { overflow-wrap: anywhere; hyphens: auto; }
+  button.is-saved:disabled { background-color: #D4E4CE; color: #14422D; border-color: #D4E4CE; cursor: default; }
+  .material-symbols-outlined.fill {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+}
+
+/* Ord som förklaras just nu (term-help.js, CSS Custom Highlight API) */
+::highlight(ask-ai) {
+  background-color: #D4E4CE;
+  color: #1E2421;
+}

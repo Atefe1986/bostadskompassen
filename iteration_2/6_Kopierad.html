@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Bostadskompassen – Frågan är kopierad</title>
+<link rel="stylesheet" href="assets/css/app.css"/>
+</head>
+<body class="bg-badge text-ink" data-page="6">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded">Hoppa till innehållet</a>
+<div class="max-w-[430px] mx-auto min-h-screen bg-sand flex flex-col">
+
+<header class="sticky top-0 z-40 bg-sand/90 backdrop-blur-md border-b border-line">
+  <div class="min-h-16 py-2 px-5 flex items-center gap-3">
+    <a id="back" href="5_Fraga.html" aria-label="Tillbaka till din fråga" class="-ml-2 w-11 h-11 rounded-full flex items-center justify-center text-ink hover:bg-badge shrink-0">
+      <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+    </a>
+    <div class="flex flex-col min-w-0 flex-1">
+      <span class="text-label-sm font-semibold text-brand tracking-wide">Bostadskompassen</span>
+      <span class="text-h3 text-ink truncate">Klart</span>
+    </div>
+    <div class="flex items-center bg-badge rounded-full p-1 shrink-0" role="group" aria-label="Välj språk" data-lang-group="app">
+      <button type="button" data-lang="sv" aria-pressed="true" class="h-10 px-3.5 rounded-full text-label bg-brand text-white">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false" class="h-10 px-3.5 rounded-full text-label text-muted">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="flex-1 px-5 pt-4 pb-8 flex flex-col gap-6">
+
+  <ol class="grid grid-cols-3 gap-2" aria-label="Steg inför visningen – alla klara">
+    <li class="flex flex-col gap-1.5"><span class="h-1.5 rounded-full bg-brand"></span><span class="text-label-sm text-brand">1 · Översikt</span></li>
+    <li class="flex flex-col gap-1.5"><span class="h-1.5 rounded-full bg-brand"></span><span class="text-label-sm text-brand">2 · Förklaring</span></li>
+    <li class="flex flex-col gap-1.5"><span class="h-1.5 rounded-full bg-brand"></span><span class="text-label-sm text-brand">3 · Fråga</span></li>
+  </ol>
+
+  <section class="flex flex-col items-center text-center gap-3 pt-2" aria-live="polite">
+    <span data-copy="ok" class="w-16 h-16 rounded-full bg-sage-soft flex items-center justify-center" aria-hidden="true">
+      <span class="material-symbols-outlined fill text-brand text-[36px]">check_circle</span>
+    </span>
+    <span data-copy="failed" class="hidden w-16 h-16 rounded-full bg-birch-soft flex items-center justify-center" aria-hidden="true">
+      <span class="material-symbols-outlined text-birch-ink text-[34px]">content_paste_off</span>
+    </span>
+    <h1 data-copy="ok" class="text-h1 text-brand-dark tracking-tight">Frågan är kopierad</h1>
+    <h1 data-copy="failed" class="hidden text-h1 text-brand-dark tracking-tight">Kopiera frågan själv</h1>
+    <p data-copy="ok" class="text-body text-muted max-w-[320px]">Klistra in den i ett meddelande till mäklaren eller föreningens styrelse. Ingenting har skickats.</p>
+    <p data-copy="failed" class="hidden text-body text-muted max-w-[320px]">Webbläsaren tillät inte kopiering. Markera texten nedan och kopiera den, eller tryck på Kopiera igen.</p>
+  </section>
+
+  <section class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3" aria-labelledby="copied-heading">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 id="copied-heading" class="text-label-lg text-ink">Din fråga</h2>
+      <span class="inline-flex items-center gap-1 text-label-sm text-muted"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">apartment</span><span data-bind="chip-address">Exempelvägen 12 · BRF Exempelgläntan</span></span>
+    </div>
+    <p id="copied-topic" data-dyn class="text-label-sm text-muted"></p>
+    <blockquote id="copied-question" class="border-l-[3px] border-brand pl-3 text-body-lg text-ink select-all"></blockquote>
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <a id="edit-link" href="5_Fraga.html" class="inline-flex items-center gap-1 min-h-[44px] text-label-lg text-brand">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>Ändra frågan
+      </a>
+      <button id="copy-again" type="button" class="inline-flex items-center gap-1 min-h-[44px] text-label-lg text-brand">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>Kopiera igen
+      </button>
+    </div>
+    <div class="border-t border-line pt-3 flex flex-col gap-2">
+      <button id="save" type="button" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded bg-white border-[1.5px] border-brand text-brand hover:bg-sand disabled:border-sage disabled:text-muted disabled:cursor-not-allowed text-label-lg transition-colors">
+        <span data-save-icon class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark_add</span><span data-save-label data-dyn>Spara fråga</span>
+      </button>
+      <div id="save-status" data-dyn role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-2" aria-label="Vart vill du gå nu?">
+    <a id="home-link" href="2_Bostaden.html" data-link-p="2_Bostaden.html" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded bg-brand hover:bg-brand-dark text-white text-label-lg transition-colors">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>Tillbaka till bostaden
+    </a>
+    <a href="1_Sokresultat.html" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded bg-white border-[1.5px] border-brand text-brand text-label-lg hover:bg-sand transition-colors">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>Till sökresultaten
+    </a>
+  </section>
+
+  <p id="storage-note" data-dyn class="text-body-sm text-muted text-center"></p>
+</main>
+
+<nav aria-label="Huvudmeny" class="sticky bottom-0 z-40 bg-sand/95 backdrop-blur-md border-t border-line">
+  <div class="min-h-16 px-2 py-1 grid grid-cols-4 items-center">
+    <a href="1_Sokresultat.html" class="flex flex-col items-center justify-center min-h-[48px] text-brand">
+      <span class="px-4 py-0.5 rounded-full bg-sage-soft"><span class="material-symbols-outlined fill text-[22px]" aria-hidden="true">search</span></span>
+      <span class="text-label-sm font-semibold mt-0.5 text-center">Sök</span>
+    </a>
+    <a href="7_Mina_fragor.html" class="flex flex-col items-center justify-center min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">bookmarks</span></span>
+      <span class="text-label-sm mt-0.5 text-center">Mina frågor</span>
+    </a>
+    <a href="8_Konto.html" class="flex flex-col items-center justify-center min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_circle</span></span>
+      <span class="text-label-sm mt-0.5 text-center">Konto</span>
+    </a>
+    <a href="9_Om.html" class="flex flex-col items-center justify-center min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">info</span></span>
+      <span class="text-label-sm mt-0.5 text-center">Om appen</span>
+    </a>
+  </div>
+</nav>
+</div>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/question.js"></script>
+</body>
+</html>

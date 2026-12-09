@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Bostadskompassen – Din fråga</title>
+<link rel="stylesheet" href="assets/css/app.css"/>
+</head>
+<body class="bg-badge text-ink">
+<div class="max-w-[430px] mx-auto min-h-screen bg-sand flex flex-col">
+
+<header class="sticky top-0 z-40 bg-sand/90 backdrop-blur-md border-b border-line">
+  <div class="h-16 px-5 flex items-center gap-3">
+    <a href="4_Lan_per_kvm.html" aria-label="Tillbaka till förklaringen av lån per m²" class="-ml-2 w-11 h-11 rounded-full flex items-center justify-center text-ink hover:bg-badge shrink-0">
+      <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+    </a>
+    <div class="flex flex-col min-w-0 flex-1">
+      <span class="text-label-sm font-semibold text-brand tracking-wide">Bostadskompassen</span>
+      <span class="text-h3 text-ink truncate">Din fråga</span>
+    </div>
+    <div class="flex items-center bg-badge rounded-full p-1 shrink-0" role="group" aria-label="Välj språk" data-lang-group="app">
+      <button type="button" data-lang="sv" aria-pressed="true" class="h-10 px-3.5 rounded-full text-label bg-brand text-white">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false" class="h-10 px-3.5 rounded-full text-label text-muted">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 px-5 pt-4 pb-8 flex flex-col gap-6">
+
+  <ol class="grid grid-cols-3 gap-2" aria-label="Steg inför visningen">
+    <li class="flex flex-col gap-1.5"><span class="h-1.5 rounded-full bg-brand"></span><span class="text-label-sm text-brand">1 · Översikt</span></li>
+    <li class="flex flex-col gap-1.5"><span class="h-1.5 rounded-full bg-brand"></span><span class="text-label-sm text-brand">2 · Förklaring</span></li>
+    <li class="flex flex-col gap-1.5" aria-current="step"><span class="h-1.5 rounded-full bg-brand"></span><span class="text-label-sm font-semibold text-brand">3 · Fråga</span></li>
+  </ol>
+
+  <section class="flex flex-col gap-2">
+    <h1 class="text-h1 text-brand-dark tracking-tight">Din fråga inför visningen</h1>
+    <p class="text-body text-muted">Ett förslag på fråga om det som lån per m² inte visar. Ändra gärna texten så att den låter som du.</p>
+  </section>
+
+  <section class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3" aria-labelledby="who-heading">
+    <h2 id="who-heading" class="text-label-lg text-ink">Vem kan du fråga?</h2>
+    <ul class="flex flex-col gap-2">
+      <li class="flex items-center gap-3"><span class="w-9 h-9 rounded-full bg-sage-soft flex items-center justify-center shrink-0" aria-hidden="true"><span class="material-symbols-outlined text-brand text-[20px]">person</span></span><span class="text-body text-ink">Mäklaren, till exempel på visningen</span></li>
+      <li class="flex items-center gap-3"><span class="w-9 h-9 rounded-full bg-sage-soft flex items-center justify-center shrink-0" aria-hidden="true"><span class="material-symbols-outlined text-brand text-[20px]">groups</span></span><span class="text-body text-ink">Föreningens styrelse</span></li>
+    </ul>
+  </section>
+
+  <section class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3" aria-labelledby="q-label">
+    <div class="flex items-center justify-between">
+      <label id="q-label" for="question" class="text-label-lg text-ink">Förslag på fråga</label>
+      <span id="counter" class="text-label-sm text-muted" aria-live="polite"></span>
+    </div>
+    <textarea id="question" rows="5" aria-describedby="q-help empty-hint" class="w-full bg-white border-[1.5px] border-sage rounded p-3 text-body-lg text-ink resize-none outline-none focus:border-brand focus:ring-[3px] focus:ring-brand/15"></textarea>
+    <p id="empty-hint" class="hidden text-body-sm text-birch-ink">Skriv en fråga innan du kopierar.</p>
+    <div class="flex items-center justify-between gap-2">
+      <p id="q-help" class="text-body-sm text-muted">Du kan ändra texten fritt.</p>
+      <button id="reset" type="button" class="inline-flex items-center gap-1 min-h-[44px] text-label-lg text-brand shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>Återställ förslaget
+      </button>
+    </div>
+  </section>
+
+  <div class="flex flex-col gap-2">
+    <button id="copy" type="button" data-next="6_Kopierad.html" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded bg-brand hover:bg-brand-dark disabled:bg-sage disabled:cursor-not-allowed text-white text-label-lg transition-colors">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">content_copy</span>Kopiera frågan
+    </button>
+    <p class="text-body-sm text-muted text-center">Bostadskompassen skickar ingenting. Du klistrar in frågan där du vill.</p>
+  </div>
+</main>
+
+<nav aria-label="Huvudmeny" class="sticky bottom-0 z-40 bg-sand/95 backdrop-blur-md border-t border-line">
+  <div class="h-16 px-4 flex justify-around items-center">
+    <a href="1_Sokresultat.html" aria-current="page" class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-brand">
+      <span class="px-4 py-0.5 rounded-full bg-sage-soft"><span class="material-symbols-outlined fill text-[22px]">search</span></span>
+      <span class="text-label-sm font-semibold mt-0.5">Sök</span>
+    </a>
+    <a href="#" data-not-in-prototype="Sparade ingår inte i prototypen ännu." class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]">bookmark</span></span>
+      <span class="text-label-sm mt-0.5">Sparade</span>
+    </a>
+    <a href="#" data-not-in-prototype="Om konceptet ingår inte i prototypen ännu." class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]">info</span></span>
+      <span class="text-label-sm mt-0.5">Om konceptet</span>
+    </a>
+  </div>
+</nav>
+</div>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

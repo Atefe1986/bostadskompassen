@@ -1,0 +1,58 @@
+{
+  "SV3_3_Ekonomi.png": {
+    "lang": "sv",
+    "w": 390,
+    "h": 1212,
+    "mark": {
+      "x": 20,
+      "y": 336,
+      "r": 370,
+      "b": 364
+    },
+    "text": [
+      "auto_awesomeMarkera ett ord eller en kort fras och välj Förklara med AI. I prototypen är svaren förskrivna."
+    ]
+  },
+  "SV4_4_Lan_per_kvm.png": {
+    "lang": "sv",
+    "w": 390,
+    "h": 1382,
+    "mark": {
+      "x": 20,
+      "y": 341,
+      "r": 370,
+      "b": 369
+    },
+    "text": [
+      "auto_awesomeMarkera ett ord eller en kort fras och välj Förklara med AI. I prototypen är svaren förskrivna."
+    ]
+  },
+  "EN3_3_Ekonomi.png": {
+    "lang": "en",
+    "w": 390,
+    "h": 1212,
+    "mark": {
+      "x": 20,
+      "y": 336,
+      "r": 370,
+      "b": 364
+    },
+    "text": [
+      "auto_awesomeSelect a word or a short phrase and choose Explain with AI. In the prototype, the answers are pre-written."
+    ]
+  },
+  "EN4_4_Lan_per_kvm.png": {
+    "lang": "en",
+    "w": 390,
+    "h": 1608,
+    "mark": {
+      "x": 20,
+      "y": 375,
+      "r": 370,
+      "b": 403
+    },
+    "text": [
+      "auto_awesomeSelect a word or a short phrase and choose Explain with AI. In the prototype, the answers are pre-written."
+    ]
+  }
+}

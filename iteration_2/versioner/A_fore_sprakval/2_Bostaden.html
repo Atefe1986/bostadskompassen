@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Bostadskompassen – Exempelvägen 12</title>
+<link rel="stylesheet" href="assets/css/app.css"/>
+</head>
+<body class="bg-badge text-ink">
+<div class="max-w-[430px] mx-auto min-h-screen bg-sand flex flex-col">
+
+<header class="sticky top-0 z-40 bg-sand/90 backdrop-blur-md border-b border-line">
+  <div class="h-16 px-5 flex items-center gap-3">
+    <a href="1_Sokresultat.html" aria-label="Tillbaka till sökresultaten" class="-ml-2 w-11 h-11 rounded-full flex items-center justify-center text-ink hover:bg-badge shrink-0">
+      <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+    </a>
+    <div class="flex flex-col min-w-0 flex-1">
+      <span class="text-label-sm font-semibold text-brand tracking-wide">Bostadskompassen</span>
+      <span class="text-h3 text-ink truncate">Bostaden</span>
+    </div>
+    <div class="flex items-center bg-badge rounded-full p-1 shrink-0" role="group" aria-label="Välj språk" data-lang-group="app">
+      <button type="button" data-lang="sv" aria-pressed="true" class="h-10 px-3.5 rounded-full text-label bg-brand text-white">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false" class="h-10 px-3.5 rounded-full text-label text-muted">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 px-5 pt-4 pb-8 flex flex-col gap-6">
+
+  <section class="flex flex-col gap-4">
+    <div class="relative h-56 rounded-lg overflow-hidden bg-badge">
+      <img class="w-full h-full object-cover" alt="Vardagsrum med ekgolv, soffa och bokhylla" src="assets/img/vardagsrum-detalj.jpg"/>
+      <span class="absolute bottom-3 left-3 inline-flex items-center gap-1 bg-white/95 px-2.5 py-1 rounded-full text-label-sm font-semibold text-ink">
+        <span class="material-symbols-outlined text-[15px] text-brand">apartment</span>Bostadsrätt
+      </span>
+      <button type="button" data-not-in-prototype="Bildgalleriet ingår inte i prototypen – det finns en exempelbild." class="absolute bottom-3 right-3 inline-flex items-center gap-1 bg-ink/75 text-white px-2.5 py-1 rounded-full text-label-sm">
+        <span class="material-symbols-outlined text-[14px]">photo_camera</span>Bild 1 av 14
+      </button>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <p class="inline-flex items-center gap-1 text-label text-brand">
+        <span class="material-symbols-outlined text-[16px]">domain</span>BRF Exempelgläntan
+      </p>
+      <h1 class="text-h1 text-brand-dark tracking-tight">Exempelvägen 12, Teststad</h1>
+      <p class="text-body text-muted">Bostadsrätt · Teststad centralt</p>
+      <p class="self-start mt-1 inline-flex items-center gap-1.5 text-label-sm text-birch-ink bg-birch-soft px-2.5 py-1 rounded-full">
+        <span class="material-symbols-outlined text-[14px]">science</span>Prototyp · påhittade exempeluppgifter
+      </p>
+    </div>
+
+    <dl class="grid grid-cols-2 gap-2" aria-label="Fakta om bostaden">
+      <div class="bg-white border border-line rounded p-3">
+        <dt class="inline-flex items-center gap-1 text-label-sm text-muted"><span class="material-symbols-outlined text-[15px]">sell</span>Utgångspris</dt>
+        <dd class="text-h3 text-ink mt-0.5">3 800 000 kr</dd>
+      </div>
+      <div class="bg-white border border-line rounded p-3">
+        <dt class="inline-flex items-center gap-1 text-label-sm text-muted"><span class="material-symbols-outlined text-[15px]">calendar_month</span>Månadsavgift</dt>
+        <dd class="text-h3 text-ink mt-0.5">3 200 kr/mån</dd>
+      </div>
+      <div class="bg-white border border-line rounded p-3">
+        <dt class="inline-flex items-center gap-1 text-label-sm text-muted"><span class="material-symbols-outlined text-[15px]">square_foot</span>Storlek</dt>
+        <dd class="text-h3 text-ink mt-0.5">2 rum · 54 m²</dd>
+      </div>
+      <div class="bg-white border border-line rounded p-3">
+        <dt class="inline-flex items-center gap-1 text-label-sm text-muted"><span class="material-symbols-outlined text-[15px]">stairs</span>Våning</dt>
+        <dd class="text-h3 text-ink mt-0.5">3 av 5 · hiss</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- Nästa steg: huvudvägen i flödet -->
+  <section class="bg-brand text-white rounded-lg p-5 flex flex-col gap-4" aria-labelledby="next-heading">
+    <div class="flex items-center justify-between gap-2">
+      <p class="text-label uppercase tracking-wider text-brand-mint">Inför visningen</p>
+      <span class="shrink-0 whitespace-nowrap inline-flex items-center px-2.5 py-1 rounded-full bg-white/15 text-label-sm">Exempel: årsredovisning 2025</span>
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <h2 id="next-heading" class="text-h2">Förstå föreningens ekonomi</h2>
+      <p class="text-body text-white/85">Tre korta steg. Du väljer själv vad du gör med frågan.</p>
+    </div>
+    <ol class="flex flex-col gap-2 bg-white/10 rounded p-3">
+      <li class="flex items-center gap-2.5 text-body-sm"><span class="w-5 h-5 rounded-full bg-white/20 text-label-sm flex items-center justify-center shrink-0">1</span>Översikt över föreningens ekonomi</li>
+      <li class="flex items-center gap-2.5 text-body-sm"><span class="w-5 h-5 rounded-full bg-white/20 text-label-sm flex items-center justify-center shrink-0">2</span>Vad lån per m² betyder – och inte visar</li>
+      <li class="flex items-center gap-2.5 text-body-sm"><span class="w-5 h-5 rounded-full bg-white/20 text-label-sm flex items-center justify-center shrink-0">3</span>En fråga som du kan ändra och kopiera</li>
+    </ol>
+    <a href="3_Ekonomi.html" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded bg-white text-brand text-label-lg hover:bg-sand transition-colors">
+      Se föreningens ekonomi<span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+    </a>
+  </section>
+
+  <section class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3" aria-labelledby="fee-heading">
+    <div class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-full bg-sage-soft flex items-center justify-center shrink-0" aria-hidden="true">
+        <span class="material-symbols-outlined text-brand text-[20px]">lightbulb</span>
+      </span>
+      <h2 id="fee-heading" class="text-h3 text-ink">Månadsavgiften och föreningen</h2>
+    </div>
+    <p class="text-body text-ink">Månadsavgiften (3 200 kr) betalar du varje månad till föreningen. Föreningens kostnader, till exempel lån och underhåll, kan påverka hur stor avgiften blir.</p>
+
+    <button type="button" data-disclosure aria-expanded="false" aria-controls="fee-more" class="self-start inline-flex items-center gap-1 min-h-[44px] text-label-lg text-brand">
+      <span class="underline underline-offset-4">Läs mer om att äga en bostadsrätt</span><span data-chevron class="material-symbols-outlined text-[18px]">expand_more</span>
+    </button>
+    <p id="fee-more" class="hidden text-body-sm text-muted bg-sand rounded p-3">När du köper en bostadsrätt köper du rätten att bo i lägenheten och blir medlem i föreningen. Föreningens lån betalas gemensamt av medlemmarna genom avgifterna. Hur stor del av kostnaderna en lägenhet bär brukar bero på lägenhetens andel i föreningen, som kallas andelstal.</p>
+
+    <p class="self-start inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded bg-badge text-label-sm text-muted">
+      <span class="material-symbols-outlined text-[14px] text-birch-ink">menu_book</span>
+      <span>Källa: allmän förklaring skriven för prototypen</span>
+    </p>
+  </section>
+
+  <section class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3" aria-labelledby="building-heading">
+    <h2 id="building-heading" class="text-h3 text-ink">Om fastigheten</h2>
+    <dl class="grid grid-cols-2 gap-2">
+      <div class="bg-sand rounded p-3"><dt class="text-label-sm text-muted">Byggår</dt><dd class="text-body font-semibold mt-0.5">1964</dd></div>
+      <div class="bg-sand rounded p-3"><dt class="text-label-sm text-muted">Antal lägenheter</dt><dd class="text-body font-semibold mt-0.5">32</dd></div>
+      <div class="bg-sand rounded p-3"><dt class="text-label-sm text-muted">Uppvärmning</dt><dd class="text-body font-semibold mt-0.5">Fjärrvärme</dd></div>
+      <div class="bg-sand rounded p-3"><dt class="text-label-sm text-muted">Tomt</dt><dd class="text-body font-semibold mt-0.5">Friköpt</dd></div>
+    </dl>
+    <p class="self-start inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded bg-badge text-label-sm text-muted">
+      <span class="material-symbols-outlined text-[14px] text-birch-ink">menu_book</span>
+      <span>Källa: påhittade exempeluppgifter för prototypen</span>
+    </p>
+  </section>
+</main>
+
+<nav aria-label="Huvudmeny" class="sticky bottom-0 z-40 bg-sand/95 backdrop-blur-md border-t border-line">
+  <div class="h-16 px-4 flex justify-around items-center">
+    <a href="1_Sokresultat.html" aria-current="page" class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-brand">
+      <span class="px-4 py-0.5 rounded-full bg-sage-soft"><span class="material-symbols-outlined fill text-[22px]">search</span></span>
+      <span class="text-label-sm font-semibold mt-0.5">Sök</span>
+    </a>
+    <a href="#" data-not-in-prototype="Sparade ingår inte i prototypen ännu." class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]">bookmark</span></span>
+      <span class="text-label-sm mt-0.5">Sparade</span>
+    </a>
+    <a href="#" data-not-in-prototype="Om konceptet ingår inte i prototypen ännu." class="flex flex-col items-center justify-center min-w-[72px] min-h-[48px] text-muted">
+      <span class="px-4 py-0.5"><span class="material-symbols-outlined text-[22px]">info</span></span>
+      <span class="text-label-sm mt-0.5">Om konceptet</span>
+    </a>
+  </div>
+</nav>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
