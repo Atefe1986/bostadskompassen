@@ -32,7 +32,7 @@
           <div class="bg-sand rounded p-3"><dt class="text-label-sm text-muted">${L('Sparade bostäder', 'Saved homes')}</dt><dd class="text-h3 text-ink">${nh}</dd></div>
         </dl>
         <p class="text-body-sm text-muted">${L(`Inloggad sedan ${since}. Uppgifterna finns kvar i den här webbläsaren när du loggar ut, och visas igen när du loggar in med samma profil.`, `Signed in since ${since}. Your data stays in this browser when you sign out, and is shown again when you sign in with the same profile.`)}</p>
-        <a href="7_Mina_fragor.html" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded bg-white border-[1.5px] border-brand text-brand text-label-lg hover:bg-sand"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmarks</span>${L('Mina frågor', 'My questions')}</a>
+        <a href="7_Mina_fragor.html" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded bg-white border-[1.5px] border-brand text-brand text-label-lg hover:bg-sand"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>${L('Mina frågor', 'My questions')}</a>
         <button type="button" id="sign-out" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded bg-brand hover:bg-brand-dark text-white text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>${L('Logga ut', 'Sign out')}</button>
       </section>
       ${nq ? `<section class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3" aria-labelledby="acc-del">

@@ -379,7 +379,7 @@
       save.setAttribute('aria-pressed', String(on));
       save.querySelector('.material-symbols-outlined').classList.toggle('fill', on);
       showToast(on
-        ? L('Bostaden är sparad. Du hittar den i Mina frågor.', 'The home is saved. You will find it in My questions.')
+        ? L('Bostaden är sparad. Du hittar den i Sparade bostäder.', 'The home is saved. You will find it in Saved homes.')
         : L('Bostaden är inte längre sparad.', 'The home is no longer saved.'), { icon: on ? 'bookmark_added' : 'bookmark_remove' });
     } catch {
       showToast(L('Det gick inte att spara. Webbläsaren tillåter kanske inte lagring här.', 'Saving did not work. The browser may not allow storage here.'), { tone: 'error' });

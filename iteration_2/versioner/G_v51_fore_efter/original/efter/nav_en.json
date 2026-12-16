@@ -1,0 +1,36 @@
+{
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "scale": 2
+  },
+  "route": "Open Search (1_Sokresultat.html), EN",
+  "url": "/iteration_2/1_Sokresultat.html",
+  "lang": "en",
+  "rects": {
+    "nav": {
+      "x": 0,
+      "y": 769.5,
+      "w": 390,
+      "h": 74.5
+    },
+    "bookmark": {
+      "x": 317,
+      "y": 556,
+      "w": 44,
+      "h": 44
+    },
+    "navQuestions": {
+      "x": 156.796875,
+      "y": 774.5,
+      "w": 76.390625,
+      "h": 65.5
+    },
+    "navHomes": {
+      "x": 80.390625,
+      "y": 774.5,
+      "w": 76.40625,
+      "h": 65.5
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "startUrl": "http://localhost:5173/iteration_2/2_Bostaden.html?p=exempelvagen-12",
+  "clicked": "Skapa en fråga om avgiften",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "scale": 2
+  },
+  "url": "http://localhost:5173/iteration_2/5_Fraga.html?p=exempelvagen-12&topic=avgift&from=2",
+  "stepperVisible": true,
+  "stepper": {
+    "x": 20,
+    "y": 81,
+    "w": 350,
+    "h": 26
+  },
+  "header": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 65
+  },
+  "h1": {
+    "x": 20,
+    "y": 131,
+    "w": 350,
+    "h": 34
+  },
+  "back": "2_Bostaden.html?p=exempelvagen-12"
+}

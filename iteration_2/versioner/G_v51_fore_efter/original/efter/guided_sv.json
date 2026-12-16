@@ -1,0 +1,30 @@
+{
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "scale": 2
+  },
+  "route": "Bostadssidan → Se ekonomin i tre steg → Förklara lån per m² → Få ett förslag på fråga",
+  "url": "/iteration_2/5_Fraga.html?p=exempelvagen-12&topic=lan-per-kvm&from=4",
+  "lang": "sv",
+  "rects": {
+    "stepper": {
+      "x": 20,
+      "y": 81,
+      "w": 350,
+      "h": 26
+    },
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 65
+    },
+    "h1": {
+      "x": 20,
+      "y": 131,
+      "w": 350,
+      "h": 34
+    }
+  }
+}

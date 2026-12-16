@@ -1,0 +1,25 @@
+{
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "scale": 2
+  },
+  "route": "Bostadssidan Exempelvägen 12 → ”Skapa en fråga om avgiften”",
+  "url": "/iteration_2/5_Fraga.html?p=exempelvagen-12&topic=avgift&from=2",
+  "lang": "sv",
+  "rects": {
+    "stepper": null,
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 65
+    },
+    "h1": {
+      "x": 20,
+      "y": 81,
+      "w": 350,
+      "h": 34
+    }
+  }
+}

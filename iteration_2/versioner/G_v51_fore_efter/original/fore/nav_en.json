@@ -1,0 +1,31 @@
+{
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "scale": 2
+  },
+  "route": "Open Search (1_Sokresultat.html), EN",
+  "url": "/iteration_2/1_Sokresultat.html",
+  "lang": "en",
+  "rects": {
+    "nav": {
+      "x": 0,
+      "y": 779,
+      "w": 390,
+      "h": 65
+    },
+    "bookmark": {
+      "x": 317,
+      "y": 556,
+      "w": 44,
+      "h": 44
+    },
+    "navQuestions": {
+      "x": 101.5,
+      "y": 788,
+      "w": 93.5,
+      "h": 48
+    },
+    "navHomes": null
+  }
+}

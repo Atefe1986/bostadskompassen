@@ -1,0 +1,24 @@
+{
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "scale": 2
+  },
+  "route": "Sök: bokmärke på Exempelvägen 12, sedan Sparade bostäder i menyn",
+  "url": "/iteration_2/7_Sparade_bostader.html",
+  "lang": "sv",
+  "rects": {
+    "list": {
+      "x": 20,
+      "y": 275,
+      "w": 350,
+      "h": 126
+    },
+    "navHomes": {
+      "x": 80.390625,
+      "y": 774.5,
+      "w": 76.40625,
+      "h": 65.5
+    }
+  }
+}

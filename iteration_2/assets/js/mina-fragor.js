@@ -6,7 +6,6 @@
   const { TOPICS, STATUSES, fmt } = bkData;
 
   const listEl = document.getElementById('questions');
-  const homesEl = document.getElementById('homes');
   const accountLine = document.getElementById('account-line');
 
   let editing = null;   // id för frågan som ändras
@@ -92,7 +91,6 @@
           <p class="text-body text-muted">${L('Frågor sparas per profil, så att ingen annan som använder webbläsaren ser dem.', 'Questions are saved per profile, so that nobody else using the browser sees them.')}</p>
           ${loginLinks()}
         </section>`;
-      homesEl.classList.add('hidden');
       return;
     }
     accountLine.innerHTML = `${L('Inloggad som', 'Signed in as')} <span class="font-semibold text-ink break-all">${esc(bk.accountName(s))}</span> · <a href="8_Konto.html" class="text-brand underline underline-offset-4">${L('Konto', 'Account')}</a>`;
@@ -101,7 +99,7 @@
     if (!qs.length) {
       const p = bk.property;
       listEl.innerHTML = `<section class="bg-white border border-dashed border-sage rounded-lg p-5 flex flex-col items-center text-center gap-3" aria-labelledby="empty-heading">
-          <span class="material-symbols-outlined text-[32px] text-sage" aria-hidden="true">bookmarks</span>
+          <span class="material-symbols-outlined text-[32px] text-sage" aria-hidden="true">quiz</span>
           <h2 id="empty-heading" class="text-h3 text-ink">${L('Du har inga sparade frågor än', 'You have no saved questions yet')}</h2>
           <p class="text-body text-muted">${L('Öppna en bostad, läs en förklaring och tryck på Spara fråga.', 'Open a home, read an explanation and tap Save question.')}</p>
           <a href="1_Sokresultat.html" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 rounded bg-brand hover:bg-brand-dark text-white text-label-lg"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>${L('Hitta en bostad', 'Find a home')}</a>
@@ -131,15 +129,6 @@
         }).join('');
     }
 
-    // Sparade bostäder
-    const homes = bkStore.homes.list().map(bkData.byId).filter(Boolean);
-    homesEl.classList.toggle('hidden', !homes.length);
-    homesEl.innerHTML = homes.length ? `<h2 id="homes-heading" class="text-h3 text-ink">${L('Sparade bostäder', 'Saved homes')}</h2>
-      <ul class="flex flex-col gap-2">${homes.map(p => `<li class="bg-white border border-line rounded-lg pl-4 pr-2 py-2 flex items-center gap-3">
-          <a href="2_Bostaden.html?p=${encodeURIComponent(p.id)}" class="flex-1 min-w-0 min-h-[44px] flex flex-col justify-center">
-            <span class="text-label-lg text-ink">${esc(p.street)}</span><span class="text-body-sm text-muted">${esc(p.brf)} · ${fmt.fee(p.fee, l)}</span></a>
-          <button type="button" data-unsave="${p.id}" aria-label="${esc(L(`Sluta spara ${p.street}`, `Stop saving ${p.street}`))}" class="w-11 h-11 rounded-full flex items-center justify-center text-brand hover:bg-sand"><span class="material-symbols-outlined fill text-[22px]" aria-hidden="true">bookmark</span></button>
-        </li>`).join('')}</ul>` : '';
   }
 
   function focusCard(id, selector) {
@@ -249,14 +238,6 @@
   });
   listEl.addEventListener('change', e => {
     if (editDraft && e.target.matches('[data-edit-topic]')) editDraft.topic = e.target.value;
-  });
-
-  homesEl.addEventListener('click', e => {
-    const b = e.target.closest('[data-unsave]');
-    if (!b) return;
-    try { bkStore.homes.toggle(b.dataset.unsave); } catch { storageError(); return; }
-    render();
-    showToast(L('Bostaden är inte längre sparad.', 'The home is no longer saved.'), { icon: 'bookmark_remove' });
   });
 
   render();
