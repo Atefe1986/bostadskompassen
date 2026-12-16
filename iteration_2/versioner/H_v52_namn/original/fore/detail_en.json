@@ -1,0 +1,30 @@
+{
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "scale": 2
+  },
+  "route": "Same home, EN",
+  "url": "/iteration_2/2_Bostaden.html?p=exempelvagen-12",
+  "lang": "en",
+  "rects": {
+    "brf": {
+      "x": 20,
+      "y": 321,
+      "w": 350,
+      "h": 16
+    },
+    "title": {
+      "x": 20,
+      "y": 341,
+      "w": 350,
+      "h": 34
+    },
+    "district": {
+      "x": 20,
+      "y": 379,
+      "w": 350,
+      "h": 22
+    }
+  }
+}

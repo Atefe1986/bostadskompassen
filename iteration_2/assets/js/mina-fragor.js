@@ -117,12 +117,15 @@
       listEl.innerHTML = `<p class="text-label-lg text-ink" aria-live="polite">${L(`${count} sparad${count === 1 ? '' : 'e'} ${count === 1 ? 'fråga' : 'frågor'}`, `${count} saved ${count === 1 ? 'question' : 'questions'}`)}</p>` +
         groups.map(g => {
           const p = bkData.byId(g.id);
-          const name = p ? `${p.street} · ${p.brf}` : L('Okänd bostad', 'Unknown home');
+          // Frågor om en bostad från en tidigare version av demon: visas märkta, kopplas inte till en ny bostad.
+          const old = !p && (bkData.retiredName(g.id) || L('Okänd bostad', 'Unknown home'));
+          const name = p ? `${p.street} · ${p.brf}` : old;
           return `<section class="flex flex-col gap-3" aria-labelledby="g-${esc(g.id)}">
             <div class="flex flex-wrap items-baseline justify-between gap-x-3">
               <h2 id="g-${esc(g.id)}" class="text-h3 text-ink">${esc(name)}</h2>
               ${p ? `<a href="2_Bostaden.html?p=${encodeURIComponent(p.id)}" class="inline-flex items-center gap-0.5 min-h-[44px] text-label-lg text-brand">${L('Öppna bostaden', 'Open the home')}<span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span></a>` : ''}
             </div>
+            ${p ? '' : `<p data-legacy class="inline-flex items-start gap-1.5 bg-birch-soft rounded p-3 text-body-sm text-ink"><span class="material-symbols-outlined text-[18px] text-birch-ink shrink-0" aria-hidden="true">history</span><span>${L('Bostaden fanns i en tidigare version av demon och finns inte längre. Frågorna är kvar, så att du kan kopiera eller ta bort dem.', 'This home was in an earlier version of the demo and is no longer there. The questions are kept, so you can copy or delete them.')}</span></p>`}
             ${g.items.map(questionCard).join('')}
             ${p ? `<a href="5_Fraga.html?p=${encodeURIComponent(p.id)}&amp;topic=annat&amp;from=2" class="self-start inline-flex items-center gap-1 min-h-[44px] text-label-lg text-brand"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>${L('Ny fråga om den här bostaden', 'New question about this home')}</a>` : ''}
           </section>`;

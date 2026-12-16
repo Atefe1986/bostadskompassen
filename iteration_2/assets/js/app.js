@@ -58,7 +58,7 @@
   }
   const withP = (file, p = property) => `${file}?p=${encodeURIComponent(p.id)}`;
 
-  // Svensk genitiv: "BRF Exempelgläntans", men "… Hus" → "… Hus".
+  // Svensk genitiv: "BRF Kölvattnets", men "… Hus" → "… Hus".
   const genitive = name => /[sxz]$/i.test(name) ? name : name + 's';
 
   // Text som hänger på vilken bostad som visas. Elementen har [data-bind] och hoppas över av

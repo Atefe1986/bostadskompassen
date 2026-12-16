@@ -94,8 +94,8 @@
       },
       context: {
         overview: {
-          sv: 'Uppgifterna på den här skärmen kommer från årsredovisningen för 2025 för {brf}.',
-          en: 'The figures on this screen come from the 2025 annual report for {brf}.'
+          sv: 'Uppgifterna på den här skärmen kommer från en påhittad årsredovisning för 2025 för {brf}.',
+          en: 'The figures on this screen come from a fictional 2025 annual report for {brf}.'
         }
       }
     },

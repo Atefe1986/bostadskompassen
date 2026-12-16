@@ -1,0 +1,36 @@
+{
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "scale": 2
+  },
+  "route": "Sök → första bostaden → Se ekonomin i tre steg",
+  "url": "/iteration_2/3_Ekonomi.html?p=exempelvagen-12",
+  "lang": "sv",
+  "rects": {
+    "chip": {
+      "x": 20,
+      "y": 131,
+      "w": 249.109375,
+      "h": 25
+    },
+    "title": {
+      "x": 20,
+      "y": 164,
+      "w": 350,
+      "h": 68
+    },
+    "doc": {
+      "x": 89,
+      "y": 392,
+      "w": 264,
+      "h": 20
+    },
+    "source": {
+      "x": 37,
+      "y": 736,
+      "w": 158.875,
+      "h": 14
+    }
+  }
+}

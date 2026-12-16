@@ -144,6 +144,13 @@
       p.homes = on ? [...p.homes, id] : p.homes.filter(h => h !== id);
       save(p);
       return on;
+    },
+    // Tar bort flera bokmärken på en gång (t.ex. bostäder från en tidigare version av demon).
+    remove(ids) {
+      const p = load();
+      if (!p) return;
+      p.homes = p.homes.filter(h => !ids.includes(h));
+      save(p);
     }
   };
 

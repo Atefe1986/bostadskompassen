@@ -31,6 +31,7 @@
   <section class="flex flex-col gap-2">
     <h1 class="text-h1 text-brand-dark tracking-tight">Hitta en bostadsrätt och förstå föreningen</h1>
     <p class="text-body text-muted">Se bostaden, förstå en del av föreningens ekonomi och gå därifrån med en fråga inför visningen.</p>
+    <p id="demo-note" class="inline-flex items-start gap-1.5 text-label-sm text-muted"><span class="material-symbols-outlined text-[15px] text-brand shrink-0" aria-hidden="true">info</span><span>Demodata: bostäderna, föreningarna och siffrorna är påhittade. Appen hämtar inga riktiga annonser.</span></p>
   </section>
 
   <!-- Fortsätt där du slutade (fylls i av search.js) -->
@@ -41,8 +42,8 @@
     <div class="flex items-center gap-3 bg-white border-[1.5px] border-sage rounded px-4 py-2.5 focus-within:border-brand focus-within:ring-[3px] focus-within:ring-brand/15">
       <span class="material-symbols-outlined text-brand text-[22px]" aria-hidden="true">search</span>
       <div class="flex-1 min-w-0">
-        <label for="search" class="block text-label-sm text-muted">Område, gata eller förening</label>
-        <input id="search" type="search" value="Teststad" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list" aria-describedby="search-note" class="w-full bg-transparent text-h3 text-ink outline-none p-0 [&::-webkit-search-cancel-button]:hidden"/>
+        <label for="search" class="block text-label-sm text-muted">Ort, område, gata eller förening</label>
+        <input id="search" type="search" value="" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list" aria-describedby="search-note" class="w-full bg-transparent text-h3 text-ink outline-none p-0 [&::-webkit-search-cancel-button]:hidden"/>
       </div>
       <button id="search-clear" type="button" aria-label="Rensa sökningen" class="w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-muted hover:bg-badge">
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
@@ -51,13 +52,13 @@
     <ul id="search-list" data-dyn role="listbox" aria-label="Förslag" class="hidden absolute left-0 right-0 top-full mt-1 z-30 bg-white border border-line rounded-lg shadow-[0_8px_24px_rgba(30,36,33,0.12)] py-1 max-h-[22rem] overflow-y-auto"></ul>
     </div>
     <p id="search-status" data-dyn role="status" class="sr-only"></p>
-    <p id="search-note" class="text-label-sm text-muted">Sök bland bostadsrätter till salu i Teststad.</p>
+    <p id="search-note" class="text-label-sm text-muted">Det finns bostäder i Göteborg, Uppsala, Malmö och Umeå.</p>
 
     <div class="flex flex-wrap gap-2" role="group" aria-label="Filter">
       <button type="button" data-filter="coop" aria-pressed="true" aria-describedby="coop-note" class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-brand text-white">
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apartment</span>Bostadsrätter
       </button>
-      <button type="button" data-filter="rooms2" aria-pressed="true" class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-brand text-white">
+      <button type="button" data-filter="rooms2" aria-pressed="false" class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-badge text-ink">
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">meeting_room</span>Minst 2 rum
       </button>
       <button type="button" data-filter="stable" aria-pressed="false" aria-describedby="stable-note" class="shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-label bg-badge text-ink">
@@ -86,13 +87,13 @@
     </p>
 
     <p id="stable-note" class="hidden text-body-sm text-ink bg-white border border-line rounded p-3">
-      <span class="font-semibold">Stabila BRF</span> visar föreningar med lån per m² under 6 000 kr i den senaste årsredovisningen. Ett enda nyckeltal visar inte hela bilden. Filtret är ingen bedömning av föreningen.
+      <span class="font-semibold">Stabila BRF</span> visar föreningar med lån per m² under 6 000 kr i deras påhittade årsredovisning för 2025. Ett enda nyckeltal visar inte hela bilden. Filtret är ingen bedömning av föreningen.
     </p>
   </section>
 
   <section class="flex flex-col gap-3" aria-labelledby="result-heading">
     <div class="flex items-baseline justify-between gap-2">
-      <h2 id="result-heading" data-dyn class="text-label-lg text-ink" aria-live="polite">2 bostäder i Teststad</h2>
+      <h2 id="result-heading" data-dyn class="text-label-lg text-ink" aria-live="polite">4 bostäder</h2>
       <span class="text-label-sm text-muted">Sorterat på relevans</span>
     </div>
     <div id="results" data-dyn class="flex flex-col gap-4"></div>

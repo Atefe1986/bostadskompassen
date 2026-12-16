@@ -32,6 +32,18 @@
     </li>`;
   }
 
+  function legacyCard(ids) {
+    const names = ids.map(id => bkData.retiredName(id) || L('okänd bostad', 'unknown home'));
+    const n = ids.length;
+    return `<section id="legacy-homes" class="bg-birch-soft rounded-lg p-4 flex flex-col gap-2" aria-labelledby="legacy-heading">
+        <h2 id="legacy-heading" class="inline-flex items-center gap-1.5 text-label-lg text-ink"><span class="material-symbols-outlined text-[18px] text-birch-ink" aria-hidden="true">history</span>${L('Från en tidigare version av demon', 'From an earlier version of the demo')}</h2>
+        <p class="text-body-sm text-ink">${esc(L(
+          `${n === 1 ? 'Ett bokmärke pekar' : `${n} bokmärken pekar`} på ${n === 1 ? 'en bostad' : 'bostäder'} som inte längre finns i demon: ${names.join(', ')}. ${n === 1 ? 'Det har' : 'De har'} inte flyttats över till de nya bostäderna.`,
+          `${n === 1 ? 'One bookmark points' : `${n} bookmarks point`} to ${n === 1 ? 'a home' : 'homes'} that are no longer in the demo: ${names.join(', ')}. ${n === 1 ? 'It has' : 'They have'} not been moved to the new homes.`))}</p>
+        <button type="button" data-remove-legacy class="self-start inline-flex items-center gap-1 min-h-[44px] px-3 -ml-3 rounded text-label-lg text-birch-ink hover:bg-white/60"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>${L(n === 1 ? 'Ta bort bokmärket' : 'Ta bort bokmärkena', n === 1 ? 'Remove the bookmark' : 'Remove the bookmarks')}</button>
+      </section>`;
+  }
+
   function render() {
     const s = bkStore.session();
     const l = lang();
@@ -50,23 +62,37 @@
     }
     accountLine.innerHTML = `${L('Inloggad som', 'Signed in as')} <span class="font-semibold text-ink break-all">${esc(bk.accountName(s))}</span> · <a href="8_Konto.html" class="text-brand underline underline-offset-4">${L('Konto', 'Account')}</a>`;
 
-    // Bara bostäder som finns i prototypens data visas; okända id:n hoppas över.
-    const homes = bkStore.homes.list().map(bkData.byId).filter(Boolean);
+    // Bostäder som finns i demon visas som vanligt. Bokmärken som pekar på bostäder från en
+    // tidigare version av demon visas för sig, märkta, och kopplas inte till de nya bostäderna.
+    const ids = bkStore.homes.list();
+    const homes = ids.map(bkData.byId).filter(Boolean);
+    const legacy = ids.filter(id => !bkData.byId(id));
+    const legacyBox = legacy.length ? legacyCard(legacy) : '';
     if (!homes.length) {
       listEl.innerHTML = `<section class="bg-white border border-dashed border-sage rounded-lg p-5 flex flex-col items-center text-center gap-3" aria-labelledby="empty-heading">
           <span class="material-symbols-outlined text-[32px] text-sage" aria-hidden="true">bookmark</span>
           <h2 id="empty-heading" class="text-h3 text-ink">${L('Du har inga sparade bostäder än', 'You have no saved homes yet')}</h2>
           <p class="text-body text-muted">${L('Tryck på bokmärket på en bostad i sökresultatet, så hamnar den här.', 'Tap the bookmark on a home in the search results, and it will appear here.')}</p>
           ${findLink()}
-        </section>`;
+        </section>${legacyBox}`;
       return;
     }
     const n = homes.length;
     listEl.innerHTML = `<p class="text-label-lg text-ink">${L(`${n} sparad${n === 1 ? '' : 'e'} ${n === 1 ? 'bostad' : 'bostäder'}`, `${n} saved ${n === 1 ? 'home' : 'homes'}`)}</p>
-      <ul class="flex flex-col gap-3">${homes.map(p => homeCard(p, l)).join('')}</ul>`;
+      <ul class="flex flex-col gap-3">${homes.map(p => homeCard(p, l)).join('')}</ul>${legacyBox}`;
   }
 
   listEl.addEventListener('click', e => {
+    if (e.target.closest('[data-remove-legacy]')) {
+      try { bkStore.homes.remove(bkStore.homes.list().filter(id => !bkData.byId(id))); } catch {
+        showToast(L('Ändringen kunde inte sparas. Webbläsaren tillåter kanske inte lagring här.', 'The change could not be saved. The browser may not allow storage here.'), { tone: 'error' });
+        return;
+      }
+      render();
+      document.querySelector('main h1').focus();
+      showToast(L('Bokmärkena från den tidigare demon är borttagna.', 'The bookmarks from the earlier demo are removed.'), { icon: 'delete' });
+      return;
+    }
     const b = e.target.closest('[data-unsave]');
     if (!b) return;
     try { bkStore.homes.toggle(b.dataset.unsave); } catch {

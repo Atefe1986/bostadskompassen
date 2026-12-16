@@ -1,23 +1,24 @@
-// Påhittade exempeluppgifter för prototypen. Inga riktiga bostäder, föreningar eller dokument.
-// Allt här är uppfunnet för att visa flödet: adresser, föreningar, priser, avgifter och siffror
-// ur "Påhittad årsredovisning 2025". Laddas av sidorna (window.bkData) och av server.mjs
-// (globalThis.bkData), så att AI-tjänsten, om den kopplas på, får samma påhittade fakta.
+// Påhittad demodata för prototypen. Orterna och områdena finns på riktigt, men bostäderna,
+// adresserna, föreningarna, priserna, avgifterna och siffrorna ur "påhittad årsredovisning 2025"
+// är uppfunna. De beskriver ingen riktig bostad eller förening. Laddas av sidorna (window.bkData)
+// och av server.mjs (globalThis.bkData), så att AI-tjänsten, om den kopplas på, får samma fakta.
 (() => {
   const NBSP = ' ';
   const num = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
 
   const PROPERTIES = [
     {
-      id: 'exempelvagen-12',
+      id: 'kolvattengatan-11',
       tenure: 'bostadsratt',
-      street: 'Exempelvägen 12',
-      city: 'Teststad',
-      district: { sv: 'Teststad centralt', en: 'Central Teststad' },
-      brf: 'BRF Exempelgläntan',
-      rooms: 2, size: 54, floor: 3, floors: 5, lift: true,
-      price: 3800000, fee: 3200,
-      built: 1964, flats: 32, heating: 'fjarrvarme', land: 'frikopt',
-      debtPerSqm: 5000, loans: 12000000, totalArea: 2400,
+      street: 'Kölvattengatan 11',
+      city: 'Göteborg',
+      district: { sv: 'Majorna', en: 'Majorna' },
+      aliases: ['Gothenburg'],
+      brf: 'BRF Kölvattnet',
+      rooms: 2, size: 54, floor: 2, floors: 4, lift: false,
+      price: 4350000, fee: 3180,
+      built: 1938, flats: 28, heating: 'fjarrvarme', land: 'frikopt',
+      debtPerSqm: 4200, loans: 8820000, totalArea: 2100,
       photo: { list: 'assets/img/vardagsrum-sok.jpg', detail: 'assets/img/vardagsrum-detalj.jpg', count: 14 },
       alt: {
         list: { sv: 'Ljust vardagsrum med stora fönster och trägolv', en: 'Bright living room with large windows and a wooden floor' },
@@ -25,32 +26,57 @@
       }
     },
     {
-      id: 'pahittegatan-3',
+      id: 'ronnbarsgangen-6',
       tenure: 'bostadsratt',
-      street: 'Påhittegatan 3',
-      city: 'Teststad',
-      district: { sv: 'Teststad norra', en: 'North Teststad' },
-      brf: 'BRF Testlunden',
-      rooms: 3, size: 71, floor: 1, floors: 4, lift: false,
-      price: 4450000, fee: 4150,
-      built: 1987, flats: 48, heating: 'fjarrvarme', land: 'tomtratt',
-      debtPerSqm: 9500, loans: 34200000, totalArea: 3600,
+      street: 'Rönnbärsgången 6',
+      city: 'Uppsala',
+      district: { sv: 'Luthagen', en: 'Luthagen' },
+      aliases: [],
+      brf: 'BRF Rönnbäret',
+      rooms: 3, size: 74, floor: 1, floors: 3, lift: false,
+      price: 3950000, fee: 4650,
+      built: 1987, flats: 42, heating: 'fjarrvarme', land: 'tomtratt',
+      debtPerSqm: 9800, loans: 32340000, totalArea: 3300,
       photo: null
     },
     {
-      id: 'modellgrand-7',
+      id: 'valnotsgangen-3',
       tenure: 'bostadsratt',
-      street: 'Modellgränd 7',
-      city: 'Teststad',
-      district: { sv: 'Teststad södra', en: 'South Teststad' },
-      brf: 'BRF Provhuset',
-      rooms: 1, size: 36, floor: 5, floors: 6, lift: true,
-      price: 2150000, fee: 2450,
-      built: 2012, flats: 24, heating: 'bergvarme', land: 'frikopt',
-      debtPerSqm: 3000, loans: 4800000, totalArea: 1600,
+      street: 'Valnötsgången 3',
+      city: 'Malmö',
+      district: { sv: 'Möllevången', en: 'Möllevången' },
+      aliases: [],
+      brf: 'BRF Valnöten',
+      rooms: 1, size: 34, floor: 5, floors: 6, lift: true,
+      price: 1790000, fee: 2290,
+      built: 2014, flats: 36, heating: 'bergvarme', land: 'frikopt',
+      debtPerSqm: 11800, loans: 28320000, totalArea: 2400,
+      photo: null
+    },
+    {
+      id: 'stensotavagen-18',
+      tenure: 'bostadsratt',
+      street: 'Stensötavägen 18',
+      city: 'Umeå',
+      district: { sv: 'Ålidhem', en: 'Ålidhem' },
+      aliases: [],
+      brf: 'BRF Stensötan',
+      rooms: 4, size: 92, floor: 2, floors: 3, lift: false,
+      price: 2450000, fee: 5900,
+      built: 1972, flats: 60, heating: 'fjarrvarme', land: 'frikopt',
+      debtPerSqm: 2900, loans: 15660000, totalArea: 5400,
       photo: null
     }
   ];
+
+  // Bostäder från en tidigare version av demon. Sparade frågor och bokmärken kan peka på dem.
+  // De visas märkta som "tidigare demo" och kopplas aldrig till de nya bostäderna.
+  const RETIRED = {
+    'exempelvagen-12': 'Exempelvägen 12',
+    'pahittegatan-3': 'Påhittegatan 3',
+    'modellgrand-7': 'Modellgränd 7'
+  };
+  const retiredName = id => RETIRED[id] || null;
 
   // "Stabila BRF" i prototypen: ett enda, öppet redovisat villkor på påhittade siffror.
   // Det är ingen bedömning av föreningen.
@@ -124,7 +150,7 @@
     date: (iso, lang) => new Date(iso).toLocaleDateString(lang === 'en' ? 'en-GB' : 'sv-SE', { day: 'numeric', month: 'short', year: 'numeric' })
   };
 
-  const api = { PROPERTIES, STABLE_MAX_DEBT, HEATING, LAND, TOPICS, STATUSES, byId, fmt };
+  const api = { PROPERTIES, RETIRED, retiredName, STABLE_MAX_DEBT, HEATING, LAND, TOPICS, STATUSES, byId, fmt };
   if (typeof window !== 'undefined') window.bkData = api;
   globalThis.bkData = api;
 })();

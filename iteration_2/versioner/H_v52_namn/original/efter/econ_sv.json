@@ -1,0 +1,36 @@
+{
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "scale": 2
+  },
+  "route": "Sök → första bostaden → Se ekonomin i tre steg",
+  "url": "/iteration_2/3_Ekonomi.html?p=kolvattengatan-11",
+  "lang": "sv",
+  "rects": {
+    "chip": {
+      "x": 20,
+      "y": 131,
+      "w": 219.4375,
+      "h": 25
+    },
+    "title": {
+      "x": 20,
+      "y": 164,
+      "w": 350,
+      "h": 34
+    },
+    "doc": {
+      "x": 89,
+      "y": 358,
+      "w": 264,
+      "h": 40
+    },
+    "source": {
+      "x": 37,
+      "y": 740,
+      "w": 204.015625,
+      "h": 14
+    }
+  }
+}

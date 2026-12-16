@@ -1,14 +1,15 @@
-// Skärm 1: sök och filtrera bland de påhittade exempelbostäderna (data.js).
+// Skärm 1: sök och filtrera bland demons fyra påhittade bostäder (data.js). Inga riktiga annonser hämtas.
 // Filtren sparas i fliken (sessionStorage), så att de finns kvar när man går tillbaka eller laddar om.
 (() => {
   const { bkData, bkStore, bk } = window;
   const { L, esc, showToast, lang } = bk;
   const { fmt } = bkData;
-  const KEY = 'bk:v1:filters';
+  // Ny nyckel: filter som sparades i fliken med den tidigare demon (sökordet "Teststad") används inte.
+  const KEY = 'bk:v1:search';
 
   // "Fler filter" (dialogen): månadsavgift, boarea, byggår, uppvärmning, hiss och friköpt tomt.
   const MORE_DEFAULTS = { maxFee: '', minSize: '', builtFrom: '', heating: '', lift: false, frikopt: false };
-  const defaults = { q: 'Teststad', coop: true, rooms2: true, stable: false, maxPrice: '', ...MORE_DEFAULTS };
+  const defaults = { q: '', coop: true, rooms2: false, stable: false, maxPrice: '', ...MORE_DEFAULTS };
   let state = { ...defaults };
   try { state = { ...defaults, ...JSON.parse(sessionStorage.getItem(KEY) || '{}') }; } catch { /* standard */ }
   const persist = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ingen lagring */ } };
@@ -26,7 +27,7 @@
   function matchesQuery(p, query) {
     const q = norm(query);
     if (!q) return true;
-    const hay = norm([p.street, p.city, p.brf, p.district.sv, p.district.en].join(' '));
+    const hay = norm([p.street, p.city, p.brf, p.district.sv, p.district.en, ...(p.aliases || [])].join(' '));
     return q.split(' ').every(w => hay.includes(w));
   }
   function matches(p, s = state) {
@@ -117,8 +118,20 @@
     const l = lang();
     const list = bkData.PROPERTIES.filter(p => matches(p));
     const n = list.length;
-    heading.textContent = l === 'en' ? `${homesText(n, l)} in Teststad` : `${homesText(n, l)} i Teststad`;
-    results.innerHTML = n ? list.map(p => card(p, l)).join('') : `
+    const q = state.q.trim();
+    heading.textContent = q ? L(`${homesText(n, 'sv')} för ”${q}”`, `${homesText(n, 'en')} for “${q}”`) : homesText(n, l);
+    // Inga träffar på själva sökordet: säg vad demon innehåller. Annars är det filtren som tar bort allt.
+    const noQueryMatch = q && !bkData.PROPERTIES.some(p => matchesQuery(p, q));
+    const places = [...new Set(bkData.PROPERTIES.map(p => p.city))];
+    const placeList = l === 'en' ? places.slice(0, -1).join(', ') + ' and ' + places.at(-1) : places.slice(0, -1).join(', ') + ' och ' + places.at(-1);
+    results.innerHTML = n ? list.map(p => card(p, l)).join('') : noQueryMatch ? `
+      <div class="bg-white border border-dashed border-sage rounded-lg p-5 flex flex-col items-center text-center gap-3">
+        <span class="material-symbols-outlined text-[32px] text-sage" aria-hidden="true">search_off</span>
+        <p class="text-h3 text-ink break-words">${esc(L(`Ingen bostad matchar ”${q}”`, `No home matches “${q}”`))}</p>
+        <p class="text-body text-muted">${L(`Demon har fyra påhittade bostäder, i ${placeList}. Sök på en ort, ett område, en gata eller en förening.`, `The demo has four fictional homes, in ${placeList}. Search for a town, an area, a street or an association.`)}</p>
+        <button type="button" id="reset-filters" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded bg-brand hover:bg-brand-dark text-white text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">filter_alt_off</span>${L('Visa alla bostäder', 'Show all homes')}</button>
+      </div>` : `
       <div class="bg-white border border-dashed border-sage rounded-lg p-5 flex flex-col items-center text-center gap-3">
         <span class="material-symbols-outlined text-[32px] text-sage" aria-hidden="true">search_off</span>
         <p class="text-h3 text-ink">${L('Inga bostäder matchar', 'No homes match')}</p>
@@ -242,8 +255,8 @@
     const q = norm(query);
     const words = q ? q.split(' ') : [];
     return all
-      // Tom sökruta: visa orten och områdena. Annars allt som innehåller orden.
-      .filter(o => q ? words.every(w => norm(o.label).includes(w)) : (o.kind === 'city' || o.kind === 'district'))
+      // Tom sökruta: visa orterna. Annars allt som innehåller orden.
+      .filter(o => q ? words.every(w => norm(o.label).includes(w)) : o.kind === 'city')
       // Antalet räknas med de andra filtren som är valda, så att det stämmer med resultatet.
       .map(o => ({ ...o, count: bkData.PROPERTIES.filter(p => matches(p, { ...state, q: o.label })).length, starts: q && norm(o.label).startsWith(q) }))
       .sort((a, b) => (b.starts ? 1 : 0) - (a.starts ? 1 : 0))
@@ -362,7 +375,7 @@
 
   results.addEventListener('click', e => {
     if (e.target.closest('#reset-filters')) {
-      state = { ...defaults, q: '', rooms2: false };
+      state = { ...defaults };
       input.value = '';
       render();
       results.querySelector('a')?.focus();

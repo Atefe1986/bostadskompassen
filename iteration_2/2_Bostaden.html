@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<title>Bostadskompassen – Exempelvägen 12</title>
+<title>Bostadskompassen – Kölvattengatan 11</title>
 <link rel="stylesheet" href="assets/css/app.css"/>
 </head>
 <body class="bg-badge text-ink" data-page="2" data-term-screen="property" data-title-property>
@@ -35,20 +35,20 @@
 
     <div class="flex flex-col gap-1">
       <p class="inline-flex items-center gap-1 text-label text-brand">
-        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">domain</span><span data-bind="brf">BRF Exempelgläntan</span>
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">domain</span><span data-bind="brf">BRF Kölvattnet</span>
       </p>
-      <h1 data-bind="street-city" class="text-h1 text-brand-dark tracking-tight">Exempelvägen 12, Teststad</h1>
-      <p data-bind="district-line" class="text-body text-muted">Bostadsrätt · Teststad centralt</p>
+      <h1 data-bind="street-city" class="text-h1 text-brand-dark tracking-tight">Kölvattengatan 11, Göteborg</h1>
+      <p data-bind="district-line" class="text-body text-muted">Bostadsrätt · Majorna</p>
     </div>
 
     <dl class="grid grid-cols-2 gap-2" aria-label="Fakta om bostaden">
       <div class="bg-white border border-line rounded p-3">
         <dt class="inline-flex items-center gap-1 text-label-sm text-muted"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">sell</span>Utgångspris</dt>
-        <dd data-bind="price" class="text-h3 text-ink mt-0.5">3 800 000 kr</dd>
+        <dd data-bind="price" class="text-h3 text-ink mt-0.5">4 350 000 kr</dd>
       </div>
       <div class="bg-white border border-line rounded p-3">
         <dt class="inline-flex items-center gap-1 text-label-sm text-muted"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_month</span>Månadsavgift</dt>
-        <dd data-bind="fee" class="text-h3 text-ink mt-0.5">3 200 kr/mån</dd>
+        <dd data-bind="fee" class="text-h3 text-ink mt-0.5">3 180 kr/mån</dd>
       </div>
       <div class="bg-white border border-line rounded p-3">
         <dt class="inline-flex items-center gap-1 text-label-sm text-muted"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">square_foot</span>Storlek</dt>
@@ -56,7 +56,7 @@
       </div>
       <div class="bg-white border border-line rounded p-3">
         <dt class="inline-flex items-center gap-1 text-label-sm text-muted"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">stairs</span>Våning</dt>
-        <dd data-bind="floor" class="text-h3 text-ink mt-0.5">3 av 5 · hiss</dd>
+        <dd data-bind="floor" class="text-h3 text-ink mt-0.5">2 av 4 · ingen hiss</dd>
       </div>
     </dl>
   </section>
@@ -65,7 +65,7 @@
   <section class="bg-brand text-white rounded-lg p-5 flex flex-col gap-4" aria-labelledby="next-heading">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <p class="text-label uppercase tracking-wider text-brand-mint">Inför visningen</p>
-      <span class="min-w-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 text-label-sm"><span class="material-symbols-outlined text-[13px]" aria-hidden="true">description</span>Årsredovisning 2025</span>
+      <span class="min-w-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 text-label-sm"><span class="material-symbols-outlined text-[13px]" aria-hidden="true">description</span>Påhittad årsredovisning 2025</span>
     </div>
     <div class="flex flex-col gap-1.5">
       <h2 id="next-heading" class="text-h2">Förstå föreningens ekonomi</h2>
@@ -88,7 +88,7 @@
       </span>
       <h2 id="fee-heading" class="text-h3 text-ink flex-1">Månadsavgiften och föreningen</h2>
     </div>
-    <p id="fee-text" data-bind="fee-text" class="text-body text-ink">Månadsavgiften (3 200 kr/mån) betalar du varje månad till föreningen. Föreningens kostnader, till exempel lån och underhåll, kan påverka hur stor avgiften blir.</p>
+    <p id="fee-text" data-bind="fee-text" class="text-body text-ink">Månadsavgiften (3 180 kr/mån) betalar du varje månad till föreningen. Föreningens kostnader, till exempel lån och underhåll, kan påverka hur stor avgiften blir.</p>
 
     <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
       <button type="button" data-disclosure aria-expanded="false" aria-controls="fee-more" class="inline-flex items-center gap-1 min-h-[44px] text-label-lg text-brand">
@@ -114,8 +114,8 @@
     <h2 id="building-heading" class="text-h3 text-ink">Om fastigheten</h2>
     <p id="term-hint" class="inline-flex items-start gap-1.5 text-label-sm text-muted"><span class="material-symbols-outlined text-[15px] text-brand shrink-0" aria-hidden="true">auto_awesome</span><span>Tryck på ett understruket ord och välj Förklara med AI.</span></p>
     <dl class="grid grid-cols-2 gap-2">
-      <div class="bg-sand rounded p-3"><dt class="text-label-sm text-muted">Byggår</dt><dd data-bind="built" class="text-body font-semibold mt-0.5">1964</dd></div>
-      <div class="bg-sand rounded p-3"><dt class="text-label-sm text-muted">Antal lägenheter</dt><dd data-bind="flats" class="text-body font-semibold mt-0.5">32</dd></div>
+      <div class="bg-sand rounded p-3"><dt class="text-label-sm text-muted">Byggår</dt><dd data-bind="built" class="text-body font-semibold mt-0.5">1938</dd></div>
+      <div class="bg-sand rounded p-3"><dt class="text-label-sm text-muted">Antal lägenheter</dt><dd data-bind="flats" class="text-body font-semibold mt-0.5">28</dd></div>
       <div class="bg-sand rounded p-3"><dt class="text-label-sm text-muted">Uppvärmning</dt><dd class="text-body font-semibold mt-0.5"><span data-term="fjarrvarme" data-bind="heating" role="button" tabindex="0" aria-describedby="term-hint" class="term">Fjärrvärme</span></dd></div>
       <div class="bg-sand rounded p-3"><dt class="text-label-sm text-muted">Tomt</dt><dd class="text-body font-semibold mt-0.5"><span data-term="frikopt" data-bind="land" role="button" tabindex="0" aria-describedby="term-hint" class="term">Friköpt</span></dd></div>
     </dl>
@@ -124,7 +124,7 @@
     </a>
     <p class="self-start inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded bg-badge text-label-sm text-muted">
       <span class="material-symbols-outlined text-[14px] text-birch-ink" aria-hidden="true">menu_book</span>
-      <span>Källa: Föreningens årsredovisning 2025</span>
+      <span>Källa: Påhittad årsredovisning 2025</span>
     </p>
   </section>
 </main>

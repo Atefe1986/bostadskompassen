@@ -1,0 +1,49 @@
+{
+  "viewport": {
+    "w": 390,
+    "h": 1724,
+    "scale": 2
+  },
+  "route": "Hela sökresultatet",
+  "url": "/iteration_2/1_Sokresultat.html",
+  "lang": "sv",
+  "rects": {
+    "searchBox": {
+      "x": 20,
+      "y": 251,
+      "w": 350,
+      "h": 66
+    },
+    "searchNote": {
+      "x": 20,
+      "y": 329,
+      "w": 350,
+      "h": 14
+    },
+    "notice": null,
+    "heading": {
+      "x": 20,
+      "y": 515,
+      "w": 139.703125,
+      "h": 20
+    },
+    "district": {
+      "x": 33,
+      "y": 560,
+      "w": 128.40625,
+      "h": 23
+    },
+    "brf": {
+      "x": 37,
+      "y": 742,
+      "w": 138.921875,
+      "h": 16
+    },
+    "title": {
+      "x": 37,
+      "y": 768,
+      "w": 316,
+      "h": 30
+    }
+  }
+}

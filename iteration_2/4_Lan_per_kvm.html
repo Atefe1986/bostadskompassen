@@ -39,16 +39,16 @@
     <div class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3">
       <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
         <div>
-          <p data-bind="brf" class="text-label text-brand">BRF Exempelgläntan</p>
+          <p data-bind="brf" class="text-label text-brand">BRF Kölvattnet</p>
           <p class="inline-flex items-center gap-1 text-label-sm text-muted mt-1">
             <span class="material-symbols-outlined text-[14px]">event</span>Redovisat för 2025
           </p>
         </div>
-        <p data-bind="debt" class="text-h2 font-bold text-ink tracking-tight whitespace-nowrap">5 000 kr/m²</p>
+        <p data-bind="debt" class="text-h2 font-bold text-ink tracking-tight whitespace-nowrap">4 200 kr/m²</p>
       </div>
       <p class="self-start inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded bg-badge text-label-sm text-muted">
         <span class="material-symbols-outlined text-[14px] text-birch-ink">menu_book</span>
-        <span>Källa: Årsredovisning 2025</span>
+        <span>Källa: Påhittad årsredovisning 2025</span>
       </p>
     </div>
   </section>
@@ -83,27 +83,27 @@
           <p id="calc-heading" class="text-label text-ink">Så räknas det</p>
         </div>
 
-        <p id="calc-sr" data-bind="calc-sr" class="sr-only">Räkneexempel: föreningens lån, 12 000 000 kronor, delat med husets totala boyta, 2 400 kvadratmeter, blir 5 000 kronor per kvadratmeter.</p>
+        <p id="calc-sr" data-bind="calc-sr" class="sr-only">Räkneexempel: föreningens lån, 8 820 000 kronor, delat med husets totala boyta, 2 100 kvadratmeter, blir 4 200 kronor per kvadratmeter.</p>
         <div class="flex flex-wrap items-stretch justify-center gap-1.5" aria-hidden="true">
           <div class="flex-1 min-w-[7.5rem] bg-white rounded px-2 py-2.5 flex flex-col items-center text-center gap-0.5">
             <span class="material-symbols-outlined text-brand text-[20px]">account_balance</span>
             <span class="text-label-sm text-muted">Föreningens lån</span>
-            <span data-bind="loans" class="text-[0.9375rem] leading-5 font-bold text-ink whitespace-nowrap tabular-nums">12 000 000 kr</span>
+            <span data-bind="loans" class="text-[0.9375rem] leading-5 font-bold text-ink whitespace-nowrap tabular-nums">8 820 000 kr</span>
           </div>
           <span class="self-center text-h2 text-muted px-0.5">÷</span>
           <div class="flex-1 min-w-[7.5rem] bg-white rounded px-2 py-2.5 flex flex-col items-center text-center gap-0.5">
             <span class="material-symbols-outlined text-brand text-[20px]">square_foot</span>
             <span class="text-label-sm text-muted">Husets totala boyta</span>
-            <span data-bind="total-area" class="text-[0.9375rem] leading-5 font-bold text-ink whitespace-nowrap tabular-nums">2 400 m²</span>
+            <span data-bind="total-area" class="text-[0.9375rem] leading-5 font-bold text-ink whitespace-nowrap tabular-nums">2 100 m²</span>
           </div>
         </div>
         <div class="flex items-center justify-center gap-2 bg-brand text-white rounded px-3 py-2.5" aria-hidden="true">
           <span class="text-h3 text-brand-mint">=</span>
-          <span data-bind="debt" class="text-h3 font-bold tabular-nums">5 000 kr/m²</span>
+          <span data-bind="debt" class="text-h3 font-bold tabular-nums">4 200 kr/m²</span>
           <span class="text-label-sm text-white/80">lån per m²</span>
         </div>
 
-        <figcaption data-ask-ai class="text-label-sm text-muted">Siffrorna kommer från föreningens årsredovisning för 2025.</figcaption>
+        <figcaption data-ask-ai class="text-label-sm text-muted">Siffrorna kommer från en påhittad årsredovisning för 2025.</figcaption>
       </figure>
       <p class="self-start inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded bg-badge text-label-sm text-muted">
         <span class="material-symbols-outlined text-[14px] text-birch-ink">menu_book</span>

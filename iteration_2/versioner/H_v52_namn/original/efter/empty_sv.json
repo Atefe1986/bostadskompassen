@@ -1,0 +1,45 @@
+{
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "scale": 2
+  },
+  "route": "Sök på ”Stockholm”",
+  "url": "/iteration_2/1_Sokresultat.html",
+  "lang": "sv",
+  "rects": {
+    "searchBox": {
+      "x": 20,
+      "y": 287,
+      "w": 350,
+      "h": 66
+    },
+    "searchNote": {
+      "x": 20,
+      "y": 365,
+      "w": 350,
+      "h": 14
+    },
+    "notice": {
+      "x": 20,
+      "y": 235,
+      "w": 350,
+      "h": 28
+    },
+    "heading": {
+      "x": 20,
+      "y": 551,
+      "w": 187.515625,
+      "h": 20
+    },
+    "district": null,
+    "brf": null,
+    "title": null,
+    "empty": {
+      "x": 20,
+      "y": 583,
+      "w": 350,
+      "h": 268
+    }
+  }
+}

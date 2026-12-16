@@ -17,7 +17,7 @@
       return;
     }
     const nq = bkStore.questions.list().length;
-    const nh = bkStore.homes.list().length;
+    const nh = bkStore.homes.list().filter(id => window.bkData.byId(id)).length; // bara bostäder som finns i demon
     const since = window.bkData.fmt.date(s.since, lang());
     el.innerHTML = `<section class="bg-white border border-line rounded-lg p-4 flex flex-col gap-3" aria-labelledby="acc-name">
         <div class="flex items-center gap-3">
