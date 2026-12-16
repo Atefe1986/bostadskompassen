@@ -135,6 +135,11 @@
     const intro = document.getElementById('intro');
     const qLabel = document.getElementById('q-label');
 
+    // Stegvisaren hör till trestegsflödet (Översikt → Förklaring → Fråga), som når frågan från
+    // skärm 4 (from=4). Öppnas frågan direkt, t.ex. från bostadssidan, döljs den: annars ser det
+    // ut som om användaren gått igenom två steg som den inte har sett. Vägen avgör, inte ämnet.
+    document.getElementById('steps').classList.toggle('hidden', from !== '4');
+
     function renderTexts() {
       topicSel.innerHTML = Object.entries(TOPICS)
         .map(([k, t]) => `<option value="${k}" ${k === topic ? 'selected' : ''}>${esc(t.label[lang()])}</option>`).join('');
